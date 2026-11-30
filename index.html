@@ -724,7 +724,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 <!-- ================= STATS ================= -->
 <section class="stats" id="stats" style="padding:0">
   <div class="wrap">
-    <div class="stat"><div class="v"><span class="cnt" data-to="27" data-key="handouts">0</span></div>
+    <div class="stat"><div class="v"><span class="cnt" data-to="28" data-key="handouts">0</span></div>
       <div class="k" data-i18n="stat.1">handouts written</div></div>
     <div class="stat"><div class="v"><span class="cnt" data-to="2" data-key="lectures">0</span></div>
       <div class="k" data-i18n="stat.2">lectures recorded</div></div>
@@ -1225,10 +1225,14 @@ const HANDOUTS = [
    thumb:"assets/covers/t-9231-C21.jpg",
    pages:["assets/handouts/9231-C21/p1.jpg",
             "assets/handouts/9231-C21/p2.jpg"]},
-  {id:"9231-GEN-FN", track:"m9231", en:"Generating functions · definition, series, and a counting problem", zh:"生成函数 · 定义、级数，以及一道计数题", pg:"2 pp",
+  {id:"9231-GEN-FN", track:"m9231", en:"Generating functions · the full notes, six pages", zh:"生成函数 · 完整讲义，六页", pg:"6 pp",
    thumb:"assets/covers/t-9231-GEN-FN.jpg",
-   pages:["assets/handouts/9231-GEN-FN/p1.jpg",
-            "assets/handouts/9231-GEN-FN/p2.jpg"]},
+   pages:[            "assets/handouts/9231-GEN-FN/p1.jpg",
+            "assets/handouts/9231-GEN-FN/p2.jpg",
+            "assets/handouts/9231-GEN-FN/p3.jpg",
+            "assets/handouts/9231-GEN-FN/p4.jpg",
+            "assets/handouts/9231-GEN-FN/p5.jpg",
+            "assets/handouts/9231-GEN-FN/p6.jpg"]},
   {id:"9709-P1-REV", track:"m9709", en:"Paper 1 · revision, in syllabus order", zh:"Paper 1 · 总复习，按考纲顺序", pg:"1 p",
    thumb:"assets/covers/t-9709-P1-REV.jpg",
    pages:["assets/handouts/9709-P1-REV/p1.jpg"]},
@@ -1240,67 +1244,95 @@ const HANDOUTS = [
             "assets/handouts/9709-M1-REV/p4.jpg",
             "assets/handouts/9709-M1-REV/p5.jpg",
             "assets/handouts/9709-M1-REV/p6.jpg"]},
-  {id:"BMO-R1-26-27", track:"comp", en:"British Mathematical Olympiad · 2026–27", zh:"英国数学奥林匹克 · 2026–27", pg:"3 pp",
+  {id:"ADM-STEP-GF", track:"adm", label:"STEP", en:"", zh:"", pg:"25 slides",
+   thumb:"assets/covers/t-ADM-STEP-GF.jpg",
+   fit:"c",
+   pages:[            "assets/handouts/ADM-STEP-GF/p01.png",
+            "assets/handouts/ADM-STEP-GF/p02.png",
+            "assets/handouts/ADM-STEP-GF/p03.png",
+            "assets/handouts/ADM-STEP-GF/p04.png",
+            "assets/handouts/ADM-STEP-GF/p05.png",
+            "assets/handouts/ADM-STEP-GF/p06.png",
+            "assets/handouts/ADM-STEP-GF/p07.png",
+            "assets/handouts/ADM-STEP-GF/p08.png",
+            "assets/handouts/ADM-STEP-GF/p09.png",
+            "assets/handouts/ADM-STEP-GF/p10.png",
+            "assets/handouts/ADM-STEP-GF/p11.png",
+            "assets/handouts/ADM-STEP-GF/p12.png",
+            "assets/handouts/ADM-STEP-GF/p13.png",
+            "assets/handouts/ADM-STEP-GF/p14.png",
+            "assets/handouts/ADM-STEP-GF/p15.png",
+            "assets/handouts/ADM-STEP-GF/p16.png",
+            "assets/handouts/ADM-STEP-GF/p17.png",
+            "assets/handouts/ADM-STEP-GF/p18.png",
+            "assets/handouts/ADM-STEP-GF/p19.png",
+            "assets/handouts/ADM-STEP-GF/p20.png",
+            "assets/handouts/ADM-STEP-GF/p21.png",
+            "assets/handouts/ADM-STEP-GF/p22.png",
+            "assets/handouts/ADM-STEP-GF/p23.png",
+            "assets/handouts/ADM-STEP-GF/p24.png",
+            "assets/handouts/ADM-STEP-GF/p25.png"]},
+  {id:"BMO-R1-26-27", track:"comp", label:"BMO 26/27", en:"British Mathematical Olympiad · 2026–27", zh:"英国数学奥林匹克 · 2026–27", pg:"3 pp",
    thumb:"assets/covers/t-BMO-R1-26-27.jpg",
    pages:["assets/handouts/BMO-R1-26-27/p1.png",
             "assets/handouts/BMO-R1-26-27/p2.png",
             "assets/handouts/BMO-R1-26-27/p3.png"]},
-  {id:"BMO-R1-25-26", track:"comp", en:"British Mathematical Olympiad · 2025–26", zh:"英国数学奥林匹克 · 2025–26", pg:"3 pp",
+  {id:"BMO-R1-25-26", track:"comp", label:"BMO 25/26", en:"British Mathematical Olympiad · 2025–26", zh:"英国数学奥林匹克 · 2025–26", pg:"3 pp",
    thumb:"assets/covers/t-BMO-R1-25-26.jpg",
    pages:["assets/handouts/BMO-R1-25-26/p1.png",
             "assets/handouts/BMO-R1-25-26/p2.png",
             "assets/handouts/BMO-R1-25-26/p3.png"]},
-  {id:"BMO-R1-25-26-SOL", track:"comp", en:"British Mathematical Olympiad · 2025–26 · my solutions", zh:"英国数学奥林匹克 · 2025–26 · 我的解答", pg:"3 pp",
+  {id:"BMO-R1-25-26-SOL", track:"comp", label:"BMO 25/26 · solutions", en:"British Mathematical Olympiad · 2025–26 · my solutions", zh:"英国数学奥林匹克 · 2025–26 · 我的解答", pg:"3 pp",
    thumb:"assets/covers/t-BMO-R1-25-26-SOL.jpg",
    sol:true,
    pages:["assets/handouts/BMO-R1-25-26-SOL/p1.jpg",
             "assets/handouts/BMO-R1-25-26-SOL/p2.jpg",
             "assets/handouts/BMO-R1-25-26-SOL/p3.jpg"]},
-  {id:"BMO-R1-24-25", track:"comp", en:"British Mathematical Olympiad · 2024–25", zh:"英国数学奥林匹克 · 2024–25", pg:"2 pp",
+  {id:"BMO-R1-24-25", track:"comp", label:"BMO 24/25", en:"British Mathematical Olympiad · 2024–25", zh:"英国数学奥林匹克 · 2024–25", pg:"2 pp",
    thumb:"assets/covers/t-BMO-R1-24-25.jpg",
    pages:["assets/handouts/BMO-R1-24-25/p1.png",
             "assets/handouts/BMO-R1-24-25/p2.png"]},
-  {id:"BMO-R1-23-24", track:"comp", en:"British Mathematical Olympiad · 2023–24", zh:"英国数学奥林匹克 · 2023–24", pg:"2 pp",
+  {id:"BMO-R1-23-24", track:"comp", label:"BMO 23/24", en:"British Mathematical Olympiad · 2023–24", zh:"英国数学奥林匹克 · 2023–24", pg:"2 pp",
    thumb:"assets/covers/t-BMO-R1-23-24.jpg",
    pages:["assets/handouts/BMO-R1-23-24/p1.png",
             "assets/handouts/BMO-R1-23-24/p2.png"]},
-  {id:"BMO-R1-22-23", track:"comp", en:"British Mathematical Olympiad · 2022–23", zh:"英国数学奥林匹克 · 2022–23", pg:"2 pp",
+  {id:"BMO-R1-22-23", track:"comp", label:"BMO 22/23", en:"British Mathematical Olympiad · 2022–23", zh:"英国数学奥林匹克 · 2022–23", pg:"2 pp",
    thumb:"assets/covers/t-BMO-R1-22-23.jpg",
    pages:["assets/handouts/BMO-R1-22-23/p1.png",
             "assets/handouts/BMO-R1-22-23/p2.png"]},
-  {id:"BMO-R1-21-22", track:"comp", en:"British Mathematical Olympiad · 2021–22", zh:"英国数学奥林匹克 · 2021–22", pg:"2 pp",
+  {id:"BMO-R1-21-22", track:"comp", label:"BMO 21/22", en:"British Mathematical Olympiad · 2021–22", zh:"英国数学奥林匹克 · 2021–22", pg:"2 pp",
    thumb:"assets/covers/t-BMO-R1-21-22.jpg",
    pages:["assets/handouts/BMO-R1-21-22/p1.png",
             "assets/handouts/BMO-R1-21-22/p2.png"]},
-  {id:"BMO-R1-21-22-SOL", track:"comp", en:"British Mathematical Olympiad · 2021–22 · my solutions", zh:"英国数学奥林匹克 · 2021–22 · 我的解答", pg:"2 pp",
+  {id:"BMO-R1-21-22-SOL", track:"comp", label:"BMO 21/22 · solutions", en:"British Mathematical Olympiad · 2021–22 · my solutions", zh:"英国数学奥林匹克 · 2021–22 · 我的解答", pg:"2 pp",
    thumb:"assets/covers/t-BMO-R1-21-22-SOL.jpg",
    sol:true,
    pages:["assets/handouts/BMO-R1-21-22-SOL/p1.jpg",
             "assets/handouts/BMO-R1-21-22-SOL/p2.jpg"]},
-  {id:"BMO-R1-05-06-Q6", track:"comp", en:"British Mathematical Olympiad · 2005–06 · Q6 · my solution", zh:"英国数学奥林匹克 · 2005–06 · 第 6 题 · 我的解答", pg:"1 p",
+  {id:"BMO-R1-05-06-Q6", track:"comp", label:"BMO 05/06 · Q6", en:"British Mathematical Olympiad · 2005–06 · Q6 · my solution", zh:"英国数学奥林匹克 · 2005–06 · 第 6 题 · 我的解答", pg:"1 p",
    thumb:"assets/covers/t-BMO-R1-05-06-Q6.jpg",
    sol:true,
    pages:["assets/handouts/BMO-R1-05-06-Q6/p1.jpg"]},
-  {id:"BMO-R1-14-Q3Q6", track:"comp", en:"British Mathematical Olympiad · 2014 · Q3 & Q6 · my solutions", zh:"英国数学奥林匹克 · 2014 · 第 3、6 题 · 我的解答", pg:"2 pp",
+  {id:"BMO-R1-14-Q3Q6", track:"comp", label:"BMO 14 · Q3 & Q6", en:"British Mathematical Olympiad · 2014 · Q3 & Q6 · my solutions", zh:"英国数学奥林匹克 · 2014 · 第 3、6 题 · 我的解答", pg:"2 pp",
    thumb:"assets/covers/t-BMO-R1-14-Q3Q6.jpg",
    sol:true,
    pages:["assets/handouts/BMO-R1-14-Q3Q6/p1.jpg",
             "assets/handouts/BMO-R1-14-Q3Q6/p2.jpg"]},
-  {id:"BMO-R1-07-Q5", track:"comp", en:"British Mathematical Olympiad · 2007 · Q5 · geometry and inequalities", zh:"英国数学奥林匹克 · 2007 · 第 5 题 · 几何与不等式", pg:"1 p",
+  {id:"BMO-R1-07-Q5", track:"comp", label:"BMO 07 · Q5", en:"British Mathematical Olympiad · 2007 · Q5 · geometry and inequalities", zh:"英国数学奥林匹克 · 2007 · 第 5 题 · 几何与不等式", pg:"1 p",
    thumb:"assets/covers/t-BMO-R1-07-Q5.jpg",
    sol:true,
    pages:["assets/handouts/BMO-R1-07-Q5/p1.jpg"]},
-  {id:"COMP-INEQ", track:"comp", en:"Identities and inequalities worth knowing", zh:"竞赛中常用的恒等式与不等式", pg:"1 p",
+  {id:"COMP-INEQ", track:"comp", label:"OLYMPIAD", en:"Identities and inequalities worth knowing", zh:"竞赛中常用的恒等式与不等式", pg:"1 p",
    thumb:"assets/covers/t-COMP-INEQ.jpg",
    pages:["assets/handouts/COMP-INEQ/p1.jpg"]},
-  {id:"COMP-GEO", track:"comp", en:"Geometry theorems worth knowing", zh:"竞赛中常用的几何定理", pg:"1 p",
+  {id:"COMP-GEO", track:"comp", label:"OLYMPIAD", en:"Geometry theorems worth knowing", zh:"竞赛中常用的几何定理", pg:"1 p",
    thumb:"assets/covers/t-COMP-GEO.jpg",
    pages:["assets/handouts/COMP-GEO/p1.jpg"]},
-  {id:"COMP-PROD", track:"comp", en:"Products: notation and where they turn up", zh:"竞赛中的乘积运算及其应用", pg:"2 pp",
+  {id:"COMP-PROD", track:"comp", label:"OLYMPIAD", en:"Products: notation and where they turn up", zh:"竞赛中的乘积运算及其应用", pg:"2 pp",
    thumb:"assets/covers/t-COMP-PROD.jpg",
    pages:["assets/handouts/COMP-PROD/p1.jpg",
             "assets/handouts/COMP-PROD/p2.jpg"]},
-  {id:"COMP-TRI", track:"comp", en:"Triangular numbers", zh:"竞赛中的三角数", pg:"1 p",
+  {id:"COMP-TRI", track:"comp", label:"OLYMPIAD", en:"Triangular numbers", zh:"竞赛中的三角数", pg:"1 p",
    thumb:"assets/covers/t-COMP-TRI.jpg",
    pages:["assets/handouts/COMP-TRI/p1.jpg"]},
 ];
@@ -1360,8 +1392,8 @@ const LOG = [
    en:"Second lecture: 1996 out of nothing but 1, 2 and 5 — a construction puzzle, eleven minutes, on Bilibili and on YouTube.",
    zh:"第二讲上线：只用 1、2、5 凑出 1996，一道构造题，11 分钟，B 站和 YouTube 都有"},
   {d:"2026 · 11",
-   en:"Generating functions — two pages: the definition and how to build one, then a coin problem counted twice, once by hand and once by pulling out a coefficient.",
-   zh:"生成函数讲义上线，两页：先讲定义和怎么构造，再用一道硬币计数题对比手算和取系数两种做法"},
+   en:"Generating functions, rewritten — six pages now, and the maths society lecture that goes with it: twenty-five slides, from the 1996 coin problem to a single coefficient.",
+   zh:"生成函数重写了，扩到六页；配套的那场数学社讲座也上线，25 页幻灯片，从 1996 那道硬币题一直讲到取一个系数"},
   {d:"2026 · 11",
    en:"9231 chapter 19, hyperbolic functions — the exponential forms, the identities, and the inverses, on two pages.",
    zh:"9231 第 19 章双曲函数上线，指数形式、恒等式、反函数，一共两页"},
@@ -1540,6 +1572,11 @@ function handSource(h){
   return null;
 }
 
+function hLabel(h){
+  if (h.label) return h.label;
+  const t = pick(h);
+  return t ? h.id + ' · ' + t : h.id;
+}
 function renderHandouts(){
   $('#hgrid').innerHTML = HANDOUTS.map((h,i) => {
     const kind = handSource(h);
@@ -1567,7 +1604,7 @@ function renderHandouts(){
         <div class="lock"><span>${label}</span></div>
       </div>
       <div class="hbody">
-        <p class="t">${h.id} · ${pick(h)}</p>
+        <p class="t">${hLabel(h)}</p>
         <div class="m"><span>${pickShort(TRACKS[h.track])}</span><span>${h.pg}</span>
           <span>${LANG==='zh'?'不可下载':'No download'}</span></div>
         <div class="nodl">🔒 ${LANG==='zh'?'禁止下载 / 打印':'Download &amp; print disabled'}</div>
@@ -2023,8 +2060,8 @@ function openHandout(i){
   if (!handSource(h)) return;
   VW.open = true; VW.i = i; VW.page = 0; VW.s = 1; VW.tx = 0; VW.ty = 0;
   VW.pct = 100; VW.drag = null;
-  vwEl('vwId').textContent = h.id;
-  vwEl('vwTitle').textContent = pick(h);
+  vwEl('vwId').textContent = h.label ? '' : h.id;
+  vwEl('vwTitle').textContent = h.label || pick(h);
   const v = vwEl('viewer');
   v.classList.add('on');
   v.setAttribute('aria-hidden', 'false');
