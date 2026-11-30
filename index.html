@@ -264,6 +264,10 @@ details.ans .inner b{color:var(--gold)}
 .chip.on{background:var(--royal);border-color:var(--royal);color:var(--gold)}
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .vgrid.solo{grid-template-columns:1fr;max-width:1080px}
+.vgrid.duo{grid-template-columns:1fr 1fr;max-width:1080px}
+.vgrid.duo .vdesc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:12.6px;line-height:1.8;color:var(--text-2);margin:2px 0 0}
+@media(max-width:680px){.vgrid.duo{grid-template-columns:1fr}}
 .vgrid.solo .vcard{display:grid;grid-template-columns:1.55fr 1fr}
 .vgrid.solo .thumb{aspect-ratio:16/9}
 .vgrid.solo .vbody{padding:26px 28px 28px;justify-content:center;gap:9px}
@@ -720,11 +724,11 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 <!-- ================= STATS ================= -->
 <section class="stats" id="stats" style="padding:0">
   <div class="wrap">
-    <div class="stat"><div class="v"><span class="cnt" data-to="24" data-key="handouts">0</span></div>
+    <div class="stat"><div class="v"><span class="cnt" data-to="26" data-key="handouts">0</span></div>
       <div class="k" data-i18n="stat.1">handouts written</div></div>
-    <div class="stat"><div class="v"><span class="cnt" data-to="1" data-key="lectures">0</span></div>
+    <div class="stat"><div class="v"><span class="cnt" data-to="2" data-key="lectures">0</span></div>
       <div class="k" data-i18n="stat.2">lectures recorded</div></div>
-    <div class="stat"><div class="v"><span class="cnt" data-to="65" data-key="sessions">0</span><small>+</small></div>
+    <div class="stat"><div class="v"><span class="cnt" data-to="105" data-key="sessions">0</span><small>+</small></div>
       <div class="k" data-i18n="stat.3">views on Bilibili &amp; YouTube</div>
       <div class="ksplit" id="statSplit"></div></div>
   </div>
@@ -1127,9 +1131,17 @@ const IDX = [
 
    想用 B 站视频自己的封面：在 B 站播放页右键封面图 →「复制图片地址」，
    把那张图下载下来改名放进去就行，别直接链 B 站的地址，它会防盗链。
-   只有一条视频时，卡片会自动占满一整行（.vgrid.solo）。
+   只有一条视频时，卡片会自动占满一整行（.vgrid.solo）；两条时并排两栏（.vgrid.duo）。
 ------------------------------------------------------------------ */
 const VIDEOS = [
+  {id:"9231-PUZ-01", track:"m9231", dur:"11:21",
+   en:"1996, using only 1, 2 and 5",
+   zh:"只用 1、2、5 凑出 1996",
+   den:"A construction puzzle: the only numbers you are allowed are 1, 2 and 5, and the target is 1996. Built up step by step, in English.",
+   dzh:"一道构造题：只准用 1、2、5 这三个数，目标是 1996，一步一步搭出来，全英文讲解。",
+   cover:"assets/covers/9231-PUZ-01.jpg",
+   url:"https://www.bilibili.com/video/BV13X1yzyEGp/",
+   yt:"https://www.youtube.com/watch?v=xWIambdwmPk"},
   {id:"9231-P1-03", track:"m9231", dur:"27:45",
    en:"Summations of series, and the tricks that make them easier",
    zh:"级数求和及其技巧",
@@ -1137,7 +1149,7 @@ const VIDEOS = [
    dzh:"进阶数学第三章，从书上那一页讲起：Σr、Σr²、Σr³ 的标准结果，然后是差分法——看起来像技巧，其实是相消。",
    cover:"assets/covers/9231-P1-03.jpg",
    url:"https://www.bilibili.com/video/BV1kVxg6eEKR/",
-   yt:"https://www.youtube.com/@BillyTheCreator-2009"}
+   yt:"https://www.youtube.com/watch?v=gC78fcKJ64E"}
 ];
 const FILTERS = [
   {k:"all", en:"All", zh:"全部"},
@@ -1338,6 +1350,9 @@ const FAQ = [
 ------------------------------------------------------------------ */
 const LOG = [
   {d:"2026 · 11",
+   en:"Second lecture: 1996 out of nothing but 1, 2 and 5 — a construction puzzle, eleven minutes, on Bilibili and on YouTube.",
+   zh:"第二讲上线：只用 1、2、5 凑出 1996，一道构造题，11 分钟，B 站和 YouTube 都有"},
+  {d:"2026 · 11",
    en:"Generating functions — two pages: the definition and how to build one, then a coin problem counted twice, once by hand and once by pulling out a coefficient.",
    zh:"生成函数讲义上线，两页：先讲定义和怎么构造，再用一道硬币计数题对比手算和取系数两种做法"},
   {d:"2026 · 11",
@@ -1408,7 +1423,7 @@ document.addEventListener('click', e => {
    查的地方：B 站创作中心 / 视频页；YouTube Studio / 视频页。
    如果填得比实际多，改掉——招生官会点开两边核对。 */
 const BASE = { lectures: 0, handouts: 0 };
-const VIEWS = { bilibili: 35, youtube: 30 };
+const VIEWS = { bilibili: 39, youtube: 66 };
 
 const STATS = {
   handouts: () => BASE.handouts + HANDOUTS.length,
@@ -1475,6 +1490,7 @@ function setFilter(k){ activeFilter = k; renderFilters(); renderVideos(); }
 function renderVideos(){
   const grid = $('#vgrid');
   grid.classList.toggle('solo', VIDEOS.length === 1);
+  grid.classList.toggle('duo', VIDEOS.length === 2);
   grid.innerHTML = VIDEOS.map((v,i) => `
     <article class="vcard rv ${activeFilter==='all'||activeFilter===v.track?'':'hide'}" style="--d:${i*0.06}s">
       <div class="thumb">
