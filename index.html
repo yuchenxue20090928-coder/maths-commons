@@ -721,7 +721,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
       <div class="k" data-i18n="stat.1">handouts written</div></div>
     <div class="stat"><div class="v"><span class="cnt" data-to="3" data-key="lectures">0</span></div>
       <div class="k" data-i18n="stat.2">lectures recorded</div></div>
-    <div class="stat"><div class="v"><span class="cnt" data-to="139" data-key="sessions">0</span><small>+</small></div>
+    <div class="stat"><div class="v"><span class="cnt" data-to="165" data-key="sessions">0</span><small>+</small></div>
       <div class="k" data-i18n="stat.3">views on Bilibili &amp; YouTube</div>
       <div class="ksplit" id="statSplit"></div></div>
   </div>
@@ -1245,7 +1245,7 @@ const HANDOUTS = [
             "assets/handouts/9709-M1-REV/p4.jpg",
             "assets/handouts/9709-M1-REV/p5.jpg",
             "assets/handouts/9709-M1-REV/p6.jpg"]},
-  {id:"ADM-STEP-GF", track:"adm", label:"STEP", en:"", zh:"", pg:"25 slides",
+  {id:"ADM-STEP-GF", track:"adm", label:"STEP · generating functions", en:"", zh:"", pg:"25 slides",
    thumb:"assets/covers/t-ADM-STEP-GF.jpg",
    fit:"c",
    pages:[            "assets/handouts/ADM-STEP-GF/p01.png",
@@ -1323,17 +1323,17 @@ const HANDOUTS = [
    thumb:"assets/covers/t-BMO-R1-07-Q5.jpg",
    sol:true,
    pages:["assets/handouts/BMO-R1-07-Q5/p1.jpg"]},
-  {id:"COMP-INEQ", track:"comp", label:"OLYMPIAD", en:"Identities and inequalities worth knowing", zh:"竞赛中常用的恒等式与不等式", pg:"1 p",
+  {id:"COMP-INEQ", track:"comp", label:"OLYMPIAD · useful identities", en:"Identities and inequalities worth knowing", zh:"竞赛中常用的恒等式与不等式", pg:"1 p",
    thumb:"assets/covers/t-COMP-INEQ.jpg",
    pages:["assets/handouts/COMP-INEQ/p1.jpg"]},
-  {id:"COMP-GEO", track:"comp", label:"OLYMPIAD", en:"Geometry theorems worth knowing", zh:"竞赛中常用的几何定理", pg:"1 p",
+  {id:"COMP-GEO", track:"comp", label:"OLYMPIAD · geometry", en:"Geometry theorems worth knowing", zh:"竞赛中常用的几何定理", pg:"1 p",
    thumb:"assets/covers/t-COMP-GEO.jpg",
    pages:["assets/handouts/COMP-GEO/p1.jpg"]},
-  {id:"COMP-PROD", track:"comp", label:"OLYMPIAD", en:"Products: notation and where they turn up", zh:"竞赛中的乘积运算及其应用", pg:"2 pp",
+  {id:"COMP-PROD", track:"comp", label:"OLYMPIAD · products", en:"Products: notation and where they turn up", zh:"竞赛中的乘积运算及其应用", pg:"2 pp",
    thumb:"assets/covers/t-COMP-PROD.jpg",
    pages:["assets/handouts/COMP-PROD/p1.jpg",
             "assets/handouts/COMP-PROD/p2.jpg"]},
-  {id:"COMP-TRI", track:"comp", label:"OLYMPIAD", en:"Triangular numbers", zh:"竞赛中的三角数", pg:"1 p",
+  {id:"COMP-TRI", track:"comp", label:"OLYMPIAD · triangular numbers", en:"Triangular numbers", zh:"竞赛中的三角数", pg:"1 p",
    thumb:"assets/covers/t-COMP-TRI.jpg",
    pages:["assets/handouts/COMP-TRI/p1.jpg"]},
 ];
@@ -1466,7 +1466,7 @@ document.addEventListener('click', e => {
    查的地方：B 站创作中心 / 视频页；YouTube Studio / 视频页。
    如果填得比实际多，改掉——招生官会点开两边核对。 */
 const BASE = { lectures: 0, handouts: 0 };
-const VIEWS = { bilibili: 71, youtube: 68 };
+const VIEWS = { bilibili: 86, youtube: 79 };
 
 const STATS = {
   handouts: () => BASE.handouts + HANDOUTS.length,
