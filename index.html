@@ -717,11 +717,11 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 <!-- ================= STATS ================= -->
 <section class="stats" id="stats" style="padding:0">
   <div class="wrap">
-    <div class="stat"><div class="v"><span class="cnt" data-to="28" data-key="handouts">0</span></div>
+    <div class="stat"><div class="v"><span class="cnt" data-to="31" data-key="handouts">0</span></div>
       <div class="k" data-i18n="stat.1">handouts written</div></div>
     <div class="stat"><div class="v"><span class="cnt" data-to="3" data-key="lectures">0</span></div>
       <div class="k" data-i18n="stat.2">lectures recorded</div></div>
-    <div class="stat"><div class="v"><span class="cnt" data-to="165" data-key="sessions">0</span><small>+</small></div>
+    <div class="stat"><div class="v"><span class="cnt" data-to="180" data-key="sessions">0</span><small>+</small></div>
       <div class="k" data-i18n="stat.3">views on Bilibili &amp; YouTube</div>
       <div class="ksplit" id="statSplit"></div></div>
   </div>
@@ -1180,6 +1180,18 @@ const FILTERS = [
    路径从 index.html 同级算起。
 ------------------------------------------------------------------ */
 const HANDOUTS = [
+  {id:"9231-FC-01", track:"m9231", label:"FUNDAMENTALS · calculus toolkit",
+   en:"Fundamental calculus · the whole toolkit on two pages",
+   zh:"基础微积分 · 两页讲完整套工具", pg:"2 pp",
+   thumb:"assets/covers/t-FC-01.jpg",
+   pages:[            "assets/handouts/FC-01/p1.jpg",
+            "assets/handouts/FC-01/p2.jpg"]},
+  {id:"9709-FC-01", track:"m9709", label:"FUNDAMENTALS · calculus toolkit",
+   en:"Fundamental calculus · the whole toolkit on two pages",
+   zh:"基础微积分 · 两页讲完整套工具", pg:"2 pp",
+   thumb:"assets/covers/t-FC-01.jpg",
+   pages:[            "assets/handouts/FC-01/p1.jpg",
+            "assets/handouts/FC-01/p2.jpg"]},
   {id:"9231-C1", track:"m9231", en:"Chapter 1 · Roots of polynomials", zh:"第 1 章 · 多项式的根", pg:"1 p",
    thumb:"assets/covers/t-9231-C1.jpg",
    pages:["assets/handouts/9231-C1/p1.jpg"]},
@@ -1191,6 +1203,13 @@ const HANDOUTS = [
   {id:"9231-C3", track:"m9231", en:"Chapter 3 · Summation of series", zh:"第 3 章 · 数列求和", pg:"1 p",
    thumb:"assets/covers/t-9231-C3.jpg",
    pages:["assets/handouts/9231-C3/p1.jpg"]},
+  {id:"9231-C4", track:"m9231", en:"Chapter 4 · Matrices", zh:"第 4 章 · 矩阵", pg:"5 pp",
+   thumb:"assets/covers/t-9231-C4.jpg",
+   pages:[            "assets/handouts/9231-C4/p1.jpg",
+            "assets/handouts/9231-C4/p2.jpg",
+            "assets/handouts/9231-C4/p3.jpg",
+            "assets/handouts/9231-C4/p4.jpg",
+            "assets/handouts/9231-C4/p5.jpg"]},
   {id:"9231-C5", track:"m9231", en:"Chapter 5 · Polar coordinates", zh:"第 5 章 · 极坐标", pg:"2 pp",
    thumb:"assets/covers/t-9231-C5.jpg",
    pages:["assets/handouts/9231-C5/p1.jpg",
@@ -1387,6 +1406,12 @@ const FAQ = [
 ------------------------------------------------------------------ */
 const LOG = [
   {d:"2026 · 12",
+   en:"Two pages of fundamental calculus — every derivative, integral and identity you actually reach for, in one place. It sits at the top of both 9709 and 9231.",
+   zh:"基础微积分两页：导数、积分、恒等式，平常用得上的都收在一处，放在 9709 和 9231 两个栏目的最前面"},
+  {d:"2026 · 12",
+   en:"9231 chapter 4, matrices — operations and the laws they obey, then inverses, row reduction and the reduced echelon form, five pages.",
+   zh:"9231 第 4 章矩阵上线，五页：运算和它们的律，然后是逆矩阵、行变换和简化行阶梯形"},
+  {d:"2026 · 12",
    en:"Third lecture: forty-four minutes on generating functions, from the definition to a coefficient pulled out of the 1996 coin problem. The maths society deck, recorded.",
    zh:"第三讲上线：四十四分钟讲生成函数，从定义一路讲到把 1996 那道硬币题的系数取出来，数学社那份幻灯片的录像版"},
   {d:"2026 · 11",
@@ -1466,7 +1491,7 @@ document.addEventListener('click', e => {
    查的地方：B 站创作中心 / 视频页；YouTube Studio / 视频页。
    如果填得比实际多，改掉——招生官会点开两边核对。 */
 const BASE = { lectures: 0, handouts: 0 };
-const VIEWS = { bilibili: 86, youtube: 79 };
+const VIEWS = { bilibili: 96, youtube: 84 };
 
 const STATS = {
   handouts: () => BASE.handouts + HANDOUTS.length,
