@@ -1245,6 +1245,11 @@ const HANDOUTS = [
    thumb:"assets/covers/t-9231-C21.jpg",
    pages:["assets/handouts/9231-C21/p1.jpg",
             "assets/handouts/9231-C21/p2.jpg"]},
+  {id:"9231-C22", track:"m9231", en:"Chapter 22 · Integration, arc length and series tests", zh:"第 22 章 · 积分、弧长与级数收敛判别", pg:"3 pp",
+   thumb:"assets/covers/t-9231-C22.jpg",
+   pages:["assets/handouts/9231-C22/p1.jpg",
+            "assets/handouts/9231-C22/p2.jpg",
+            "assets/handouts/9231-C22/p3.jpg"]},
   {id:"9231-GEN-FN", track:"m9231", en:"Generating functions · the full notes, six pages", zh:"生成函数 · 完整讲义，六页", pg:"6 pp",
    thumb:"assets/covers/t-9231-GEN-FN.jpg",
    pages:[            "assets/handouts/9231-GEN-FN/p1.jpg",
@@ -1406,6 +1411,9 @@ const FAQ = [
 ------------------------------------------------------------------ */
 const LOG = [
   {d:"2026 · 12",
+   en:"9231 chapter 22, integration — trigonometric and hyperbolic substitutions, integration by parts, the inverse hyperbolic forms, reduction formulae, then arc length and surface of revolution, and the convergence tests: integral, comparison, p-series and the logarithmic cases. Three pages.",
+   zh:"9231 第 22 章积分上线，三页：三角与双曲换元、分部积分、反双曲那几种形式、递推公式，然后是弧长与旋转体表面积，最后是收敛判别——积分判别法、比较判别法、p 级数与对数级数那几种情形"},
+  {d:"2026 · 12",
    en:"Two pages of fundamental calculus — every derivative, integral and identity you actually reach for, in one place. It sits at the top of both 9709 and 9231.",
    zh:"基础微积分两页：导数、积分、恒等式，平常用得上的都收在一处，放在 9709 和 9231 两个栏目的最前面"},
   {d:"2026 · 12",
@@ -1491,7 +1499,7 @@ document.addEventListener('click', e => {
    查的地方：B 站创作中心 / 视频页；YouTube Studio / 视频页。
    如果填得比实际多，改掉——招生官会点开两边核对。 */
 const BASE = { lectures: 0, handouts: 0 };
-const VIEWS = { bilibili: 96, youtube: 84 };
+const VIEWS = { bilibili: 111, youtube: 97 };
 
 const STATS = {
   handouts: () => BASE.handouts + HANDOUTS.length,
