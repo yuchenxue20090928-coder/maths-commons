@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maths Commons — Cambridge A-Level Centre</title>
-<meta name="description" content="A student-run mathematics community at Cambridge A-Level Centre. 9709, 9231, admission tests and olympiad, with recorded lectures and two new questions every week.">
+<meta name="description" content="A student-run mathematics community at Cambridge A-Level Centre. 9709, 9231, admission tests and olympiad, with recorded lectures and guided practice problems.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maths Commons — Cambridge A-Level Centre">
-<meta property="og:description" content="9709 · 9231 · Admission tests · Competitions. One place, every lecture recorded, two questions a week.">
+<meta property="og:description" content="9709 · 9231 · Admission tests · Competitions. One place, every lecture recorded, guided practice.">
 <style>
 :root{
   /* King's College Cambridge palette, taken from their theme CSS */
@@ -70,7 +70,7 @@ img{max-width:100%}
   .brand-txt b{font-size:14.5px}.brand-txt span{font-size:8px}}
 
 /* ================= hero ================= */
-.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--royal);color:#fff;overflow:hidden;
+.hero{position:relative;min-height:clamp(420px,60svh,640px);background:var(--royal);color:#fff;overflow:hidden;
   display:flex;flex-direction:column;justify-content:flex-end}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   opacity:.72;filter:saturate(.82) contrast(1.1) brightness(.82);
@@ -621,8 +621,10 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 <link rel="stylesheet" href="css/explore.css">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="css/learning.css">
 </head>
 <body>
+<a class="skip" href="#learn" data-en="Skip to learning resources" data-zh="跳至学习资料">Skip to learning resources</a>
 <div id="prog"></div>
 
 <!-- ================= TOP BAR ================= -->
@@ -644,12 +646,11 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 
   <button id="menu" type="button" aria-controls="navigation" aria-expanded="false">☰</button>
   <nav class="nav" id="navigation">
-    <a href="#explore" data-en="Explore" data-zh="数学探索">Explore</a>
-    <a href="#weekly" class="hot" data-i18n="nav.weekly">Weekly</a>
-    <a href="#handouts" data-i18n="nav.handouts">Handouts</a>
-    <a href="#lectures" data-i18n="nav.lectures">Lectures</a>
-    <a href="#ask" data-i18n="nav.ask">Board</a>
-    <a href="#impact" data-i18n="nav.impact">Log</a>
+    <a href="#learn" data-en="Learn" data-zh="学习">Learn</a>
+    <a href="#explore" data-en="Explore" data-zh="探索">Explore</a>
+    <a href="#community" data-en="Community" data-zh="社区">Community</a>
+    <a href="#impact" data-en="Impact" data-zh="项目成果">Impact</a>
+    <a href="about.html" data-about data-en="About" data-zh="关于">About</a>
   </nav>
 
   <div class="lang" role="group" aria-label="Language">
@@ -678,13 +679,16 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 
     <aside class="finder">
       <label class="lab" for="finderSel" data-i18n="finder.lab">I am looking for</label>
-      <select id="finderSel" onchange="if(this.value)goTo(this.value)">
+      <select id="finderSel" onchange="if(this.value)goTo(this.value);this.selectedIndex=0">
         <option value="" data-i18n="finder.ph">Choose a section</option>
-        <option value="#weekly" data-i18n="finder.o0">This week's two questions</option>
+        <option value="#learn" data-en="Learn · Courses" data-zh="学习 · 课程"></option>
+        <option value="#explore" data-en="Mathematical explorations" data-zh="数学探索"></option>
+        <option value="#community" data-en="Community" data-zh="社区"></option>
+        <option value="#weekly" data-i18n="finder.o0">Practice problems</option>
         <option value="#handouts" data-i18n="finder.o2">Handouts &amp; notes</option>
         <option value="#lectures" data-i18n="finder.o1">Lecture recordings</option>
         <option value="#ask" data-i18n="finder.o5">Ask a question</option>
-        <option value="#impact" data-i18n="finder.o4">What has gone in</option>
+        <option value="#impact" data-i18n="finder.o4">Impact</option>
       </select>
       <span class="arrow">▾</span>
       <div class="quick">
@@ -696,18 +700,93 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
     </aside>
   </div>
 
+
   <div class="weekbar">
-    <span class="tag"><i></i><span data-i18n="wb.tag">This week · 02</span></span>
+    <button id="motionToggle" type="button" hidden></button>
+    <span class="tag"><i></i><span data-i18n="wb.tag">Practice</span></span>
     <a href="#weekly" data-i18n="wb.q1">9709 · three integrals, one idea</a>
     <span class="sep">/</span>
     <a href="#weekly" data-i18n="wb.q2">BMO1 2026 · the gap that is the answer</a>
   </div>
 </header>
 
+<main>
+<div id="stats" class="stats">
+  <div class="wrap">
+    <a href="#impact" class="stat"><div class="v" aria-hidden="true"></div><div class="k"></div></a>
+    <a href="#impact" class="stat"><div class="v" aria-hidden="true"></div><div class="k"></div></a>
+    <a href="#impact" class="stat"><div class="v" aria-hidden="true"></div><div class="k"></div><div id="statSplit" class="ksplit"></div>
+      <small id="statDate"></small></a>
+  </div>
+</div>
+<div id="learn" role="region" aria-labelledby="learnTitle">
+<!-- ================= INDEX / TRACKS ================= -->
+<section id="tracks">
+  <div class="wrap">
+    <div class="eyebrow rv" data-i18n="tr.eb">Contents</div>
+    <h2 class="display rv" id="learnTitle" data-i18n-html="tr.h">Four syllabuses, <span class="thin">one community</span></h2>
+    <p class="subline rv" data-i18n="tr.sub"></p>
+    <div class="shortcuts"><a href="#handouts" data-i18n="nav.handouts">Handouts</a>
+      <a href="#lectures" data-i18n="nav.lectures">Lectures</a>
+      <a href="#weekly" data-i18n="nav.weekly">Problems</a></div>
+    <div class="idx" id="idx"></div>
+  </div>
+</section>
+
+<!-- ================= HANDOUTS ================= -->
+<section id="handouts">
+  <div class="wrap">
+    <div class="eyebrow rv" data-i18n="ho.eb">Handouts &amp; notes</div>
+    <h2 class="display rv" data-i18n-html="ho.h">Read them here. <span class="thin">That is the deal.</span></h2>
+    <p class="subline rv" data-i18n="ho.sub"></p>
+    <div class="catalog">
+      <input type="search" id="lookup">
+      <button type="button" id="resetSearch" data-en="Reset" data-zh="重置"></button>
+      <a href="#lectures" data-en="See matching lectures ↓" data-zh="查看匹配视频 ↓"></a>
+    </div>
+    <div class="filters rv" id="hfilters"></div>
+    <p class="resultCount" role="status" id="hgridStatus"></p>
+    <div class="hgrid" id="hgrid"></div>
+    <button id="moreNotes" class="chip" type="button" aria-expanded="false" aria-controls="hgrid"></button>
+    <p class="nodl rv" data-i18n="ho.note"></p>
+  </div>
+</section>
+
+<!-- ================= LECTURES ================= -->
+<section id="lectures">
+  <div class="wrap">
+    <div class="eyebrow rv" data-i18n="lec.eb">Lecture recordings</div>
+    <h2 class="display rv" data-i18n-html="lec.h">Every lecture, <span class="thin">filed by code</span></h2>
+    <p class="subline rv" data-i18n="lec.sub"></p>
+    <a class="searchBack" href="#handouts" data-en="Edit search ↑" data-zh="调整搜索 ↑"></a>
+    <div class="filters rv" id="filters"></div>
+    <p class="resultCount" role="status" id="vgridStatus"></p>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+
+<!-- ================= BOARD ================= -->
+<!-- ================= WEEKLY ================= -->
+<section id="weekly">
+  <div class="wrap">
+    <div class="eyebrow rv" data-i18n="qw.eb">Practice</div>
+    <h2 class="display rv" data-i18n-html="qw.h">Practice problems</h2>
+    <p class="subline rv" data-i18n="qw.sub"></p>
+    <div class="qgrid" id="qgrid"></div>
+  </div>
+</section>
+
+</div>
 <section id="explore">
   <div class="wrap">
+    <div class="eyebrow" data-en="Explore" data-zh="探索"></div>
+    <h2 class="display" data-en="Mathematical explorations" data-zh="数学探索"></h2>
+    <p id="planned" class="subline" data-en="Start with the interactive study below. Original articles and independent proofs are planned." data-zh="先试试下方互动专题。原创文章和独立证明栏目尚在筹备。"></p>
+    <div id="articles"></div>
+  </div>
+  <div class="wrap">
     <div class="eyebrow" data-en="Maths society · Generating functions" data-zh="数学社专题 · 生成函数"></div>
-    <h2 class="display" data-en="How many ways can you make 1996?" data-zh="凑出 1996，有多少种方法？"></h2>
+    <h3 class="display" data-en="How many ways can you make 1996?" data-zh="凑出 1996，有多少种方法？"></h3>
     <details id="coins">
       <summary>
         <span data-en="Use coins worth 1, 2 or 5, with no limit on quantities. Order doesn’t matter. How can you count each combination exactly once?" data-zh="面值为 1、2、5 的硬币不限枚数，顺序不计。怎样才能数得不重不漏？"></span>
@@ -723,6 +802,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
       <p class="worked" id="countProof"></p>
       <p data-en="Each factor chooses how many coins of one kind to use. Multiplying adds their values as exponents. The coefficient of xⁿ counts the choices totalling n." data-zh="每个因子对应一种硬币，选一项就决定用了几枚。相乘时指数相加，正好是总面值。因此 xⁿ 的系数就是凑出 n 的方法数。"></p>
       <div>\[G(x)=\frac{1}{(1-x)(1-x^2)(1-x^5)}\]</div>
+      <div class="shortcuts"><a id="worksheet" href="worksheet.html" data-en="Open worksheet · print or save" data-zh="打开练习单 · 打印或保存"></a></div>
       <a href="#ask" data-en="What changes if you can use at most one 5? Discuss ↗" data-zh="如果面值 5 的硬币最多只能用一枚呢？去讨论 ↗"></a>
     </div>
         <div>
@@ -740,65 +820,24 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
   </div>
 </section>
 
-<!-- ================= WEEKLY ================= -->
-<section id="weekly">
+<section id="community">
   <div class="wrap">
-    <div class="eyebrow rv" data-i18n="qw.eb">Question of the week</div>
-    <h2 class="display rv" data-i18n-html="qw.h">Two questions a week. <span class="thin">One easy to get wrong.</span></h2>
-    <p class="subline rv" data-i18n="qw.sub">Every Monday: one past-paper question most people lose marks on, and one competition problem from AMC, AIME, BMO or ARML. Work them before you open the answer.</p>
-    <div class="qgrid" id="qgrid"></div>
-  </div>
-</section>
-
-<!-- ================= INDEX / TRACKS ================= -->
-<section id="tracks">
-  <div class="wrap">
-    <div class="eyebrow rv" data-i18n="tr.eb">Contents</div>
-    <h2 class="display rv" data-i18n-html="tr.h">Four syllabuses, <span class="thin">one community</span></h2>
-    <p class="subline rv" data-i18n="tr.sub">Everything is filed by what you are actually sitting this year — not by how hard it looks.</p>
-    <div class="idx" id="idx"></div>
-  </div>
-</section>
-
-<!-- ================= HANDOUTS ================= -->
-<section id="handouts">
-  <div class="wrap">
-    <div class="eyebrow rv" data-i18n="ho.eb">Handouts &amp; notes</div>
-    <h2 class="display rv" data-i18n-html="ho.h">Read them here. <span class="thin">That is the deal.</span></h2>
-    <p class="subline rv" data-i18n="ho.sub">These are the pages I write on while teaching. They are view-only on purpose: no download, no print. If you want a copy, come to a session — that is where they make sense.</p>
-    <div class="catalog">
-      <input type="search" id="lookup">
-      <button type="button" id="resetSearch" data-en="Reset" data-zh="重置"></button>
-      <a href="#lectures" data-en="See matching lectures ↓" data-zh="查看匹配视频 ↓"></a>
+    <div class="eyebrow" data-en="Community" data-zh="社区"></div>
+    <h2 class="display" data-en="Study together" data-zh="一起学数学"></h2>
+    <div class="communityLinks">
+      <a href="#coins" data-en="Recorded session · Generating functions →" data-zh="教学回放 · 生成函数 →"></a>
+      <a href="#ask" data-en="Ask or answer a question →" data-zh="提问或回答 →"></a>
+      <a href="about.html#contribute" data-about data-en="Give feedback or contribute →" data-zh="反馈与投稿 →"></a>
     </div>
-    <div class="filters rv" id="hfilters"></div>
-    <p class="resultCount" role="status" id="hgridStatus"></p>
-    <div class="hgrid" id="hgrid"></div>
-    <button id="moreNotes" class="chip" type="button" aria-expanded="false" aria-controls="hgrid"></button>
-    <p class="nodl rv" data-i18n="ho.note">ⓘ View-only. Right-click, drag and print are disabled on this page.</p>
   </div>
 </section>
-
-<!-- ================= LECTURES ================= -->
-<section id="lectures">
-  <div class="wrap">
-    <div class="eyebrow rv" data-i18n="lec.eb">Lecture recordings</div>
-    <h2 class="display rv" data-i18n-html="lec.h">Every lecture, <span class="thin">filed by code</span></h2>
-    <p class="subline rv" data-i18n="lec.sub">Numbered, not dated. A lecture keeps its code for ever, so something sent to you in September still makes sense in June. Every recording is on Bilibili and on YouTube — open whichever one you can reach.</p>
-    <a class="searchBack" href="#handouts" data-en="Edit search ↑" data-zh="调整搜索 ↑"></a>
-    <div class="filters rv" id="filters"></div>
-    <p class="resultCount" role="status" id="vgridStatus"></p>
-    <div class="vgrid" id="vgrid"></div>
-  </div>
-</section>
-
-<!-- ================= BOARD ================= -->
 <section id="ask">
   <div class="wrap">
     <div class="eyebrow rv" data-i18n="fo.eb">The board</div>
-    <h2 class="display rv" data-i18n-html="fo.h">Ask it here. <span class="thin">Someone else is stuck on the same line.</span></h2>
-    <p class="subline rv" data-i18n="fo.sub">Questions drift across the board. Click one to read the thread or add an answer — nothing is posted under your real name unless you type it.</p>
+    <h2 class="display rv" data-i18n-html="fo.h"></h2>
+    <p class="subline rv" data-i18n="fo.sub"></p>
 
+    <button id="loadBoard" class="chip" type="button" data-en="Load public discussions" data-zh="加载公开讨论"></button>
     <div class="fo-note" id="foNote" hidden></div>
 
     <div class="fo-stream rv" id="foStream">
@@ -822,25 +861,17 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
   </div>
 </div>
 
-<!-- ================= STATS ================= -->
-<section class="stats" id="stats" style="padding:0">
-  <div class="wrap">
-    <div class="stat"><div class="v"><span class="cnt" data-to="31" data-key="handouts">0</span></div>
-      <div class="k" data-i18n="stat.1">handout listings</div></div>
-    <div class="stat"><div class="v"><span class="cnt" data-to="3" data-key="lectures">0</span></div>
-      <div class="k" data-i18n="stat.2">lectures recorded</div></div>
-    <div class="stat"><div class="v"><span class="cnt" data-to="180" data-key="sessions">0</span></div>
-      <div class="k" data-i18n="stat.3">views on Bilibili &amp; YouTube</div>
-      <div class="ksplit" id="statSplit"></div></div>
-  </div>
-</section>
-
-<!-- ================= LOG ================= -->
 <section class="impact" id="impact">
   <div class="wrap">
     <div class="eyebrow rv" data-i18n="lg.eb">Log</div>
-    <h2 class="display rv" data-i18n-html="lg.h">What has gone in, <span class="thin">and when</span></h2>
-    <p class="subline rv" data-i18n="lg.sub">Nothing here is estimated or projected. Every line below opens on this site right now.</p>
+    <h2 class="display rv" data-i18n-html="lg.h"></h2>
+    <p class="subline rv" data-i18n="lg.sub"></p>
+    <dl id="metrics"></dl>
+    <table class="plays">
+      <caption id="viewDate"></caption>
+      <thead><tr><th data-en="Lecture" data-zh="讲座"></th><th>YouTube</th><th>Bilibili</th></tr></thead>
+      <tbody id="viewRows"></tbody>
+    </table>
     <div class="projectLinks">
       <a href="#coins" data-en="Generating functions lecture" data-zh="生成函数专题"></a>
       <a href="#ask" data-en="Peer questions" data-zh="同学提问"></a>
@@ -854,7 +885,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
       <summary data-en="Full project journal" data-zh="完整更新记录"></summary>
       <div class="log" id="log"></div>
     </details>
-    <p class="log-note rv" data-i18n="lg.note">There is no schedule. The list gets longer when something is finished.</p>
+    <p class="log-note rv" data-i18n="lg.note"></p>
   </div>
 </section>
 
@@ -867,6 +898,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
   </div>
 </section>
 
+</main>
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="wrap">
@@ -886,7 +918,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
     </div>
     <div>
       <h4 data-i18n="ft.h1">Sections</h4>
-      <a href="#weekly" data-i18n="nav.weekly">Weekly</a>
+      <a href="#weekly" data-i18n="nav.weekly">Problems</a>
       <a href="#handouts" data-i18n="nav.handouts">Handouts</a>
       <a href="#lectures" data-i18n="nav.lectures">Lectures</a>
       <a href="#ask" data-i18n="nav.ask">Board</a>
@@ -894,14 +926,14 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
     </div>
     <div>
       <h4 data-i18n="ft.h2">Contact</h4>
-      <a href="mailto:yuchen.xue2009@outlook.com">yuchen.xue2009@outlook.com</a>
-      <a href="https://space.bilibili.com/1240760316" target="_blank" rel="noopener">Bilibili · UID 1240760316 ↗</a>
-      <a href="https://www.youtube.com/@BillyTheCreator-2009" target="_blank" rel="noopener">YouTube · @BillyTheCreator-2009 ↗</a>
+      <a href="about.html" data-about data-en="About the project" data-zh="关于项目"></a>
+      <a href="about.html#contribute" data-about data-en="Feedback and contributions" data-zh="反馈与投稿"></a>
+      <a href="#impact" data-en="Impact" data-zh="项目成果"></a>
     </div>
   </div>
   <div class="wrap" style="display:block">
     <div class="fine">
-      <span data-i18n="ft.fine1">Handouts are view-only and may not be redistributed.</span>
+      <span data-i18n="ft.fine1"></span>
       <span data-i18n="ft.fine2">Founded and run by one student. Not affiliated with the University of Cambridge.</span>
       <span data-i18n="ft.fine3">Crest lion adapted from “Lion rampant — Heraldry”, Wikimedia Commons, CC BY-SA 4.0.</span>
     </div>
@@ -933,192 +965,166 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 
 <script src="data/resources.js"></script>
 <script src="js/explore.js"></script>
+<script src="data/views.js"></script>
+<script src="js/impact.js"></script>
+<script src="data/articles.js"></script>
+<script src="js/learning.js"></script>
 <script>
 /* ================= i18n ================= */
 const I18N = {
   en: {
-    "nav.weekly":"Weekly","nav.lectures":"Lectures","nav.handouts":"Handouts",
-    "nav.ask":"Board","nav.impact":"About",
+    "nav.weekly":"Problems","nav.lectures":"Lectures","nav.handouts":"Handouts",
+    "nav.ask":"Board","nav.impact":"Impact",
     "brandSub":"Cambridge A-Level Centre · est. 2026",
     "hero.kicker":"9709 · 9231 · Admission tests · Competitions &amp; olympiads",
     "hero.title":"Mathematics,<br><mark>worked out</mark><br>together.",
     "hero.lede":"I started Maths Commons to share the notes I write, the lectures I give and the questions we work through together.",
     "hero.founder":"Founded and run by one student since 2026 · HFLS Cambridge A-Level Centre · Grades 10–12",
     "finder.lab":"I am looking for","finder.ph":"Choose a section",
-    "finder.o0":"This week's two questions","finder.o1":"Lecture recordings",
+    "finder.o0":"Practice problems","finder.o1":"Lecture recordings",
     "finder.o2":"Handouts &amp; notes","finder.o4":"Project & journal",
     "finder.o5":"Ask a question",
-    "wb.tag":"This week · {w}","wb.q1":"9709 · three integrals, one idea",
+    "wb.tag":"Practice","wb.q1":"9709 · three integrals, one idea",
     "wb.q2":"BMO1 2026 · the gap that is the answer",
-    "stat.1":"handout listings","stat.2":"lectures recorded",
-    "stat.3":"views on Bilibili &amp; YouTube",
-    "qw.eb":"Question of the week","qw.h":"Two problems to try",
-    "qw.sub":"Every Monday: one past-paper question most people lose marks on, and one competition problem from AMC, AIME or BMO. Work them before you open the answer.",
-    "tr.eb":"Contents","tr.h":"Browse by course",
+    "qw.eb":"Practice","qw.h":"Two problems to try",
+    "qw.sub":"Try each problem first. Reveal one hint at a time or check the complete solution.",
+    "tr.eb":"Learn","tr.h":"Browse by course",
     "tr.sub":"Choose a course to filter notes and recordings together.",
     "track.adm":"Admission tests","track.comp":"Competitions &amp; olympiads",
     "idx.1t":"9709 · Mathematics","idx.1s":"Pure 1 · Pure 3 · Mechanics · Probability &amp; Statistics",
     "idx.1d":"Past-paper walkthroughs and the traps examiners set every year.",
     "idx.2t":"9231 · Further Mathematics","idx.2s":"Further Pure 2 · Further Mechanics · Further Probability",
     "idx.2d":"The papers that decide A* in the fourth subject.",
-    "idx.3t":"Admission tests","idx.3s":"Entrance papers for maths degrees",
-    "idx.3d":"Written the way an examiner reads them, plus how to choose six questions out of twelve.",
+    "idx.3t":"Admission tests","idx.3s":"STEP and university entrance mathematics",
+    "idx.3d":"Follow the STEP lecture slides on generating functions.",
     "idx.4t":"Competitions &amp; olympiads","idx.4s":"AMC · AIME · BMO",
     "idx.4d":"Invariants, extremal principle, construction — taught from problems you cannot yet do.",
     "lec.eb":"Lecture recordings","lec.h":"Recorded lectures",
     "lec.sub":"Watch on Bilibili or YouTube.",
     "ho.eb":"Handouts &amp; notes","ho.h":"Browse the notes",
     "ho.sub":"Search both notes and lectures in English or Chinese. For a paper copy, ask at a session.",
-    "ho.note":"ⓘ View-only. Right-click, drag and print are disabled on this page.",
+    "ho.note":"Handouts are view-only unless a download is explicitly offered.",
     "vw.pdfblocked_t":"This viewer cannot display PDFs",
     "vw.pdfblocked_s":"The page you are looking at is served by a preview that only passes through images and HTML, so the PDF request comes back as “not found”. On the published site the same file opens normally. Use the link below to open the PDF directly.",
     "vw.pdfopen":"Open the PDF directly",
     "vw.pdfblocked_h":"<b>PDF</b><span>Blocked in this preview only</span><span>Esc closes</span>",
-    "lg.eb":"Maths Commons · Since September 2026","lg.h":"About the project",
-    "lg.sub":"I run this bilingual library alongside the school maths club. Students can revisit a lecture, read the accompanying notes and ask a question without creating an account.",
-    "lg.note":"Views are manually recorded platform totals. A handout listed under two courses counts twice.",
+    "lg.eb":"Maths Commons · Since September 2026","lg.h":"Impact",
+    "lg.sub":"These counts describe published resources. We have no verified figures for learners reached, attendance or learning gains.",
+    "lg.note":"Counts come from this site’s catalogue. The journal is a record of project updates.",
     "wy.eb":"The idea","wy.h":'Why <span class="thin">Maths Commons?</span>',
     "wy.lead":"Maths is more than a collection of formulas and techniques. It is about learning to think, asking the right questions, and finding your own way through a problem.",
     "wy.k":"The premise","wy.pull":"Understanding should come before memorising.",
     "wy.body":'<p>Maths Commons was created to make that process a little more accessible: a place to share mathematical ideas, explore interesting problems, and make learning resources available to anyone who wants to go a little further.</p><p>Here you will find lecture videos, handouts and discussions across different areas of mathematics, particularly Cambridge A-Level Mathematics and Further Mathematics.</p><p>But there is a thought behind how things are taught here. Rather than introducing a technique and immediately showing where it can be used, we prefer to start with a problem. Give it some thought. Try a few approaches. See where your current understanding takes you. Then, when the need for a new idea becomes clear, we introduce it.</p><p>The aim is not simply to help you get through the next question. It is to help you recognise familiar ideas in unfamiliar problems, develop your own mathematical intuition, and become a more independent thinker.</p>',
     "wy.close":"Maths Commons is a growing collection of ideas, resources and experiences. There is always more to explore.",
-    "ak.eb":"Ask a question","ak.h":'Ask it here. <span class="thin">It goes on the board.</span>',
-    "ak.sub":"If a question stopped you for more than ten minutes, it will stop somebody else too. Send it in; the good ones become numbered problems with a written solution.",
-    "ak.l1":"The question","ak.p1":"Type it the way it actually confused you — no need to tidy it up.",
-    "ak.h1":"Rough is fine. Say which step stopped you.",
-    "ak.l2":"What you tried","ak.p2":"Optional — what you tried, and where it broke.",
-    "ak.l3":"Which paper","ak.l4":"What to call you","ak.p3":"Optional",
     "ak.t1":"9709 · Mathematics","ak.t2":"9231 · Further Mathematics",
     "ak.t3":"Admission tests","ak.t4":"Competitions &amp; olympiads","ak.t5":"Something else",
-    "ak.btn":"Send it",
-    "ak.ok":"Copied. If no mail window opened, paste it into an email to yuchen.xue2009@outlook.com.",
-    "ak.err1":"Write a little more — at least one full sentence, so I can see where it broke.",
-    "ak.subj":"Question",
-    "ak.m1":"Question: ","ak.m2":"What I tried: ","ak.m3":"Paper: ","ak.m4":"Name: ",
-    "ak.note":'<h3>How this works</h3><ol><li>Write the question the way it actually confused you. A photo of your working beats a tidy rewrite.</li><li>It arrives in my inbox with the paper and the date attached.</li><li>If it is worth it, it goes up on the board with a written answer — and becomes a lecture if enough people are stuck on the same line.</li></ol><p>Nothing is published with your name on it unless you ask.</p>',
     "fo.eb":"The board",
-    "fo.h":'Ask it here. <span class="thin">Someone else is stuck on the same line.</span>',
-    "fo.sub":"Questions drift across the board. Click one to read the thread or add an answer — nothing is posted under your real name unless you type it.",
-    "fo.new":"Ask a question",
+    "fo.h":"Question board",
+    "fo.sub":"Posts and replies are public. Share the mathematics only. Leave out names, contact details and identifying information.",
+    "fo.new":"Ask or give feedback",
     "fo.empty_t":"Nothing on the board yet",
     "fo.empty_s":"The first question can be yours. If a line stopped you for more than ten minutes, it will stop someone else too.",
     "fo.norep":"No answers yet. If you know this one, be the first.",
     "fo.yours":"yours","fo.anon":"Anonymous","fo.tried":"What they tried",
     "fo.reply_l":"Your answer","fo.reply_ph":"Write the step, not just the result. Say where the turn happens.",
     "fo.reply_btn":"Post answer",
-    "fo.name_l":"Name","fo.name_ph":"Optional",
-    "fo.q_l":"The question","fo.q_ph":"Type it the way it actually confused you — no need to tidy it up.",
+    "fo.q_l":"Question, correction or feedback","fo.q_ph":"Type it the way it actually confused you — no need to tidy it up.",
     "fo.q_h":"Rough is fine. Say which step stopped you.",
     "fo.tried_l":"What you tried","fo.tried_ph":"Optional — what you tried, and where it broke.",
     "fo.track_l":"Which paper","fo.compose_k":"New question","fo.post":"Put it on the board",
     "fo.err_q":"Write a little more — at least one full sentence.",
     "fo.err_short":"Write at least a few words.",
-    "fo.err_net":"Couldn't reach the board. Try again, or email me instead.",
+    "fo.err_net":"Could not reach the board. Please retry.",
     "fo.err_grant":"The board is built but not open yet — one permission line is missing in the database.",
     "fo.err_auth":"The board refused the request — the key is wrong, or reading is blocked. Check the two values in <code>index.html</code>.",
     "fo.err_table":"The board's table is missing, or the address is wrong.",
-    "fo.err_live":"The board cannot load right now. Refresh in a minute — if it stays like this, email me instead.",
+    "fo.err_live":"The board is unavailable. Please retry later.",
     "fo.ok_reply":"Posted.",
     "fo.local":'<div><b>Preview mode.</b> These questions currently live only in this browser — nobody else can see them or reply. To switch the board on for everyone, fill in two values in <code>index.html</code>. The steps are in <b>怎么开通论坛.html</b>, next to your site folder.</div>',
     "fq.eb":"Questions","fq.h":'Things people ask <span class="thin">before they ask</span>',
     "ft.desc":"A mathematics community at Cambridge A-Level Centre, for students in Grades 10 to 12. Free, no sign-up, no ads.",
-    "ft.h1":"Sections","ft.h2":"Contact",
-    "ft.fine1":"Handouts are view-only and may not be redistributed.",
+    "ft.h1":"Sections","ft.h2":"Project",
+    "ft.fine1":"Use the permissions shown on each resource.",
     "ft.fine2":"Founded and run by one student. Not affiliated with the University of Cambridge.",
     "ft.fine3":"Crest lion adapted from “Lion rampant — Heraldry”, Wikimedia Commons, CC BY-SA 4.0.",
-    "ans.open":"Show the answer"
+    "ans.open":"Full solution"
   },
   zh: {
-    "nav.weekly":"每周两题","nav.lectures":"视频","nav.handouts":"讲义",
-    "nav.ask":"提问板","nav.impact":"关于",
+    "nav.weekly":"习题","nav.lectures":"视频","nav.handouts":"讲义",
+    "nav.ask":"提问板","nav.impact":"项目成果",
     "brandSub":"剑桥国际高中 · 始于 2026",
     "hero.kicker":"9709 · 9231 · 入学考试 · 竞赛与奥赛",
-    "hero.title":"一起把数学<br><mark>想明白。</mark>",
+    "hero.title":"一起把数学<br><mark>想明白</mark>",
     "hero.lede":"我创办 Maths Commons，把自己写的讲义、录下的讲座和大家一起探讨的问题放在这里。",
     "hero.founder":"2026 年创办 · 学生独立运营 · 杭外剑桥高中 · 十至十二年级",
     "finder.lab":"我想找","finder.ph":"选择板块",
-    "finder.o0":"本周的两道题","finder.o1":"视频讲解",
+    "finder.o0":"练习题","finder.o1":"视频讲解",
     "finder.o2":"讲义与板书","finder.o4":"项目与更新记录",
     "finder.o5":"提问",
-    "wb.tag":"本周 · {w}","wb.q1":"9709 · 三道积分，一个思路",
+    "wb.tag":"练习","wb.q1":"9709 · 三道积分，一个思路",
     "wb.q2":"BMO1 2026 · 那个差就是答案",
-    "stat.1":"条讲义记录","stat.2":"节课已录像",
-    "stat.3":"总播放量",
-    "qw.eb":"每周两题","qw.h":"每周两道题",
-    "qw.sub":"每周一放两道：一道大多数人都会丢分的真题，加一道 AMC、AIME、BMO 或 ARML 的竞赛题，先自己做，做完了再展开答案。",
-    "tr.eb":"目录","tr.h":"按课程浏览",
+    "qw.eb":"练习","qw.h":"试试这两道题",
+    "qw.sub":"先自己尝试，再逐条展开提示或查看完整解答。",
+    "tr.eb":"学习","tr.h":"按课程浏览",
     "tr.sub":"选择课程，同时筛选讲义和视频。",
     "track.adm":"入学考试","track.comp":"竞赛与奥赛",
     "idx.1t":"9709 · 普通数学","idx.1s":"纯数 1 · 纯数 3 · 力学 · 概率统计",
     "idx.1d":"真题一道道拆开讲，顺带说清考官每年都在哪里埋坑。",
     "idx.2t":"9231 · 进阶数学","idx.2s":"进阶纯数 2 · 进阶力学 · 进阶概率",
     "idx.2d":"帮助同学们锦上添花拿第四门 A* 的那几张卷子。",
-    "idx.3t":"入学考试","idx.3s":"数学专业的入学笔试",
-    "idx.3d":"按考官阅卷的路子写解答，为今后大学申请与学习做准备",
+    "idx.3t":"入学考试","idx.3s":"STEP 与大学入学数学",
+    "idx.3d":"从生成函数的 STEP 课件入手。",
     "idx.4t":"竞赛与奥赛","idx.4s":"AMC · AIME · BMO",
     "idx.4d":"各种竞赛常见思路与构造讲解，包含了许多过往有名竞赛真题。",
     "lec.eb":"视频讲解","lec.h":"讲座回放",
     "lec.sub":"在 B 站或 YouTube 上观看。",
     "ho.eb":"讲义与板书","ho.h":"查找讲义",
     "ho.sub":"可用中文或英文搜索讲义和视频。需要纸质版的同学可在课堂上联系我。",
-    "ho.note":"ⓘ 仅限在线查看。本页已禁用右键、拖拽与打印。",
+    "ho.note":"讲义默认仅供在线阅读，可下载的资料会单独标明。",
     "vw.pdfblocked_t":"这个预览环境打不开 PDF",
     "vw.pdfblocked_s":"你现在看到的页面由一个预览服务转发，它只放行图片和网页，PDF 请求会被回成「not found」。同一个文件在正式网站上能正常打开。可以点下面的链接直接看这份 PDF。",
     "vw.pdfopen":"直接打开这份 PDF",
     "vw.pdfblocked_h":"<b>PDF</b><span>仅在这个预览里被拦</span><span>Esc 关闭</span>",
-    "lg.eb":"Maths Commons · 始于 2026 年 9 月","lg.h":"关于这个项目",
-    "lg.sub":"我独立维护这个中英双语资料库，与校内数学社并行。同学们无需注册，就能回看讲座、阅读配套讲义，也可以匿名提问。",
-    "lg.note":"播放量为两平台手动记录的总次数。跨课程共用的讲义按课程分别计入条目。",
+    "lg.eb":"Maths Commons · 始于 2026 年 9 月","lg.h":"项目成果",
+    "lg.sub":"以下数字只统计已发布的资料。目前没有经核实的学习人数、出席人数或学习成效数据。",
+    "lg.note":"统计来自本站资源目录。日志只记录项目更新。",
     "wy.eb":"初衷","wy.h":'为什么<span class="thin">创办 Maths Commons？</span>',
     "wy.lead":"数学不只是公式和解题技巧的集合，它更关乎思考、提问，以及在面对一道陌生问题时找到属于自己的思路。",
     "wy.k":"前提","wy.pull":"理解，应该先于记忆。",
     "wy.body":'<p>Maths Commons 的创立，就是希望让这个过程更容易被接触和分享：整理数学的想法，讨论有意思的问题，把学习资源开放给每一个想再往前走一点的人。</p><p>这里目前主要围绕 Cambridge A-Level 的 Mathematics 和 Further Mathematics，有课程视频、讲义，也有不同方向的讨论。</p><p>不过比起讲什么，我们同样在意怎么讲。与其先给一个方法、再演示它用在哪，不如从一道题开始。先想，先试几种走法，看看现有的理解能带你走多远。等到确实需要一件新工具的时候，再把它拿出来。</p><p>我们想带来的不只是下一道题的解法，而是面对陌生问题时认出熟悉想法的能力，一点点长出来的数学直觉，和一个更独立的思考者。</p>',
     "wy.close":"Maths Commons 还在不断扩大，新的课程、新的想法、新的资源会一直往里加，也希望能陪更多人发现数学里值得走进去的地方。",
-    "ak.eb":"提问","ak.h":'在这里问，<span class="thin">会挂到板上</span>',
-    "ak.sub":"如果一道题卡了你十分钟以上，它也会卡住别人。发过来，值得的会变成有编号的题，配一份写好的解答。",
-    "ak.l1":"题目","ak.p1":"按你真正卡住的样子写，不用整理。",
-    "ak.h1":"写得糙没关系，说清楚是哪一步卡住就行。",
-    "ak.l2":"你试过什么","ak.p2":"可以不填，写过什么、在哪一步断掉。",
-    "ak.l3":"哪张卷子","ak.l4":"怎么称呼你","ak.p3":"可以不填",
     "ak.t1":"9709 · 普通数学","ak.t2":"9231 · 进阶数学",
     "ak.t3":"入学考试","ak.t4":"竞赛与奥赛","ak.t5":"其他",
-    "ak.btn":"发出去",
-    "ak.ok":"已复制。如果没弹出邮件窗口，直接粘贴到发给 yuchen.xue2009@outlook.com 的邮件里。",
-    "ak.err1":"再多写一点，至少一整句，不然看不出断在哪。",
-    "ak.subj":"提问",
-    "ak.m1":"题目：","ak.m2":"我试过：","ak.m3":"卷子：","ak.m4":"称呼：",
-    "ak.note":'<h3>流程</h3><ol><li>按你真正卡住的样子写，别整理。草稿的照片比誊清的版本有用。</li><li>它会带着考纲进我的邮箱。</li><li>如果值得，就会挂到板上，配一份写好的解答，卡住的人多就干脆录一讲。</li></ol><p>除非你要求，否则不会署你的名字。</p>',
     "fo.eb":"提问板",
-    "fo.h":'在这里问，<span class="thin">卡住你的那一步，也卡住了别人</span>',
-    "fo.sub":"问题在板上来回流动。点一条看整串回复，或者直接补一个答案。不填名字就是匿名。",
-    "fo.new":"提一个问题",
+    "fo.h":"提问板",
+    "fo.sub":"问题和回复均公开。请只讨论数学，不要填写姓名、联系方式或其他身份信息。",
+    "fo.new":"提问或反馈",
     "fo.empty_t":"板上还是空的",
     "fo.empty_s":"第一个问题可以是你的。如果一道题卡了你十分钟以上，它也会卡住别人。",
     "fo.norep":"还没有人回答。如果你会，就做第一个。",
     "fo.yours":"你问的","fo.anon":"匿名","fo.tried":"他试过什么",
     "fo.reply_l":"你的回答","fo.reply_ph":"写清楚是哪一步，不只是结果。转折发生在哪里。",
     "fo.reply_btn":"发出去",
-    "fo.name_l":"怎么称呼","fo.name_ph":"可以不填",
-    "fo.q_l":"题目","fo.q_ph":"按你真正卡住的样子写，不用整理。",
+    "fo.q_l":"问题、纠错或反馈","fo.q_ph":"按你真正卡住的样子写，不用整理。",
     "fo.q_h":"写得糙没关系，说清楚是哪一步卡住就行。",
     "fo.tried_l":"你试过什么","fo.tried_ph":"可以不填，写过什么、在哪一步断掉。",
     "fo.track_l":"哪张卷子","fo.compose_k":"新问题","fo.post":"放到板上",
     "fo.err_q":"再多写一点，至少一整句。",
     "fo.err_short":"至少写几个字。",
-    "fo.err_net":"连不上板子。再试一次，或者直接发邮件给我。",
+    "fo.err_net":"暂时无法连接提问板，请重试。",
     "fo.err_grant":"表建好了，但还没对公开访问开权限——少一行 GRANT。按 <b>怎么开通论坛.html</b> 把那段 SQL 再跑一遍。",
     "fo.err_auth":"板子拒绝了请求——key 不对，或者读取权限没开。检查 <code>index.html</code> 里那两个值。",
     "fo.err_table":"找不到表，或者地址写错了。按 <b>怎么开通论坛.html</b> 把 SQL 跑一遍。",
-    "fo.err_live":"提问板暂时读不出来。过一会儿刷新；一直这样就直接发邮件给我。",
+    "fo.err_live":"提问板暂时不可用，请稍后再试。",
     "fo.ok_reply":"发出去了。",
     "fo.local":'<div><b>预览模式。</b>现在这些提问只存在你这台电脑的浏览器里，别人看不到，也回不了。要让所有人都能用，在 <code>index.html</code> 里填两个值就行，步骤写在网站文件夹旁边的 <b>怎么开通论坛.html</b>。</div>',
     "fq.eb":"常见问题","fq.h":'问之前，<span class="thin">先看这几条</span>',
     "ft.desc":"剑桥国际高中数学共同体，面向 10 到 12 年级，免费，不用注册，也没有广告。",
-    "ft.h1":"板块","ft.h2":"联系",
-    "ft.fine1":"讲义只能在线上看，请勿转发。",
+    "ft.h1":"板块","ft.h2":"项目",
+    "ft.fine1":"请遵守各份资料标注的使用权限。",
     "ft.fine2":"由一名学生创办并运营，和剑桥大学没有关系。",
     "ft.fine3":"盾徽上的狮子改编自 Wikimedia Commons《Lion rampant — Heraldry》，CC BY-SA 4.0。",
-    "ans.open":"展开答案"
+    "ans.open":"完整解答"
   }
 };
 
@@ -1134,8 +1140,9 @@ function goTo(hash){
   const el = document.querySelector(hash);
   if (!el) return;
   if (el.matches('details')) el.open = true;
-  el.tabIndex = -1;
-  el.focus({preventScroll:true});
+  if (el.matches('details')) { el.querySelector('summary').focus({preventScroll:true}); }
+  else { el.tabIndex = -1;
+  el.focus({preventScroll:true}); }
   el.scrollIntoView({block:'start'});
 }
 document.addEventListener('click', e => {
@@ -1143,42 +1150,15 @@ document.addEventListener('click', e => {
   if (!a) return;
   const h = a.getAttribute('href');
   if (h.length < 2) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  if (h === '#explore' || h === '#coins') $('#coins').open = true;
+  if (h === '#coins') $('#coins').open = true;
   if (h === '#method') $('#method').open = true;
   if (a.dataset.course) { $('#lookup').value=''; activeFilter=hFilter=a.dataset.course; refreshLibrary(); }
-  goTo(h === '#coins' ? '#explore' : h);
-  history.replaceState(null, '', h);
+  if (location.hash !== h) history.pushState(null, '', h);
+  goTo(h);
 });
 
-/* ================= live numbers =================
-   BASE = 站外已经发过、但没列进这个网站的条数。
-   页面上的数字 = BASE + 数组长度，所以你往下面 VIDEOS / HANDOUTS
-   里加一条，首页的数字自己就变了，不用回来改。
-
-   VIEWS = 两个平台的播放量快照，手动填，涨了就回来改这两个数字。
-   首页那个「总播放量」= bilibili + youtube，不用自己算。
-   查的地方：B 站创作中心 / 视频页；YouTube Studio / 视频页。
-   如果填得比实际多，改掉——招生官会点开两边核对。 */
-const BASE = { lectures: 0, handouts: 0 };
-const VIEWS = { bilibili: 111, youtube: 97 };
-
-const STATS = {
-  handouts: () => BASE.handouts + HANDOUTS.length,
-  lectures: () => BASE.lectures + VIDEOS.length,
-  sessions: () => VIEWS.bilibili + VIEWS.youtube
-};
-function applyCounts(){
-  $$('.cnt').forEach(el => {
-    const k = el.dataset.key;
-    if (k && STATS[k]) el.dataset.to = STATS[k]();
-  });
-  const sp = $('#statSplit');
-  if (sp) sp.textContent = 'Bilibili ' + VIEWS.bilibili + ' · YouTube ' + VIEWS.youtube;
-}
-const TERM_START = new Date(2026, 8, 7);           // 2026-09-07，学期第一周的周一
-const WEEK = Math.max(1, Math.floor((Date.now() - TERM_START) / 6048e5) + 1);
-const fmt = s => String(s).replace(/\{w\}/g, WEEK);
 
 /* ================= i18n ================= */
 function setLang(l){
@@ -1187,14 +1167,14 @@ function setLang(l){
   document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
   document.title = l === 'zh' ? 'Maths Commons — 剑桥国际高中数学共同体'
                               : 'Maths Commons — Cambridge A-Level Centre';
-  $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (d[k] !== undefined) el.innerHTML = fmt(d[k]); });
-  $$('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (d[k] !== undefined) el.innerHTML = fmt(d[k]); });
+  $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (d[k] !== undefined) el.innerHTML = d[k]; });
+  $$('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (d[k] !== undefined) el.innerHTML = d[k]; });
   $$('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (d[k] !== undefined) el.placeholder = d[k]; });
   $('#btn-en').classList.toggle('on', l === 'en');
   $('#btn-zh').classList.toggle('on', l === 'zh');
   $('#brandSub').textContent = d['brandSub'];
   renderIdx(); renderFilters(); renderVideos(); renderHFilters(); renderHandouts();
-  renderQotw(); renderLog(); renderFaq(); refreshExplore();
+  renderQotw(); renderLog(); renderFaq(); refreshExplore(); refreshLearning();
   foBanner(); foRenderStream();
   try { localStorage.setItem('cmc-lang', l); } catch(e){}
   try {
@@ -1327,6 +1307,10 @@ function renderQotw(){
       <h3>${LANG==='zh'?q.zh:q.en}</h3>
       <p>${LANG==='zh'?q.bZh:q.bEn}</p>
       <div class="qmeta">${LANG==='zh'?q.mZh:q.mEn}</div>
+      ${q.hints?.length ? `<div class="hints">
+        <ol aria-live="polite" id="hints-${i}">${q.hints.map(h=>`<li hidden>${pick(h)}</li>`).join('')}</ol>
+        <button type="button" data-hint="0" aria-controls="hints-${i}">${LANG==='zh'?'查看提示':'Reveal a hint'}</button>
+      </div>` : ''}
       <details class="ans">
         <summary>${I18N[LANG]['ans.open']}</summary>
         <div class="inner">${LANG==='zh'?q.aZh:q.aEn}</div>
@@ -1350,318 +1334,9 @@ function renderFaq(){
     </details>`).join('');
 }
 
-/* ================= board: a shared question board ================= */
-/* 要真正上线：把下面 url 和 key 填上（Supabase 项目的两个值），再推送。空着 = 本机预览。 */
-const FO_CFG = { url:'https://aitgvqkcmoozwtuuovvr.supabase.co',
-                 key:'sb_publishable_DpfFxSMijhpbbRN-FGr6dg_FpZz2AkF' };
-const FO_LIVE = !!(FO_CFG.url && FO_CFG.key);
-const FO_LS = 'mc_board_v1';
-const FO_MINE = 'mc_board_mine';
-// Display owner badges only after server-side verification is available.
-let FO_POSTS = [];
-let FO_OPEN = null;
-let FO_BUSY = false;
-let FO_ERR = '';
-
-const foEsc = s => String(s == null ? '' : s)
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-
-function foErrText(e){
-  const m = String(e && e.message || '');
-  const L = I18N[LANG];
-  if (/permission denied/i.test(m)) return L['fo.err_grant'];
-  if (/40[13]/.test(m)) return L['fo.err_auth'];
-  if (/404/.test(m))   return L['fo.err_table'];
-  return L['fo.err_net'];
-}
-
-function foMine(){ try { return JSON.parse(localStorage.getItem(FO_MINE) || '[]'); } catch(e){ return []; } }
-function foMarkMine(id){
-  const a = foMine(); const k = String(id);
-  if (!a.includes(k)){ a.push(k); try { localStorage.setItem(FO_MINE, JSON.stringify(a.slice(-80))); } catch(e){} }
-}
-function foLocalAll(){ try { return JSON.parse(localStorage.getItem(FO_LS) || '[]'); } catch(e){ return []; } }
-function foLocalSave(a){ try { localStorage.setItem(FO_LS, JSON.stringify(a)); } catch(e){} }
-
-/* Supabase now issues two kinds of key: legacy JWT (eyJ…) and the new
-   publishable key (sb_publishable_…). Both are sent as `apikey`; the
-   Authorization header only helps the JWT kind, so on a 401 we retry
-   without it rather than guessing which project is on which system. */
-async function foFetch(path, opts){
-  opts = opts || {};
-  const extra = opts.headers || {};
-  const mk = auth => Object.assign({}, opts, {
-    headers: Object.assign(auth
-      ? { apikey: FO_CFG.key, Authorization: 'Bearer ' + FO_CFG.key }
-      : { apikey: FO_CFG.key }, extra)
-  });
-  let r = await fetch(FO_CFG.url + path, mk(true));
-  if (r.status === 401 || r.status === 403){
-    const body = await r.clone().text();
-    if (!/permission denied/i.test(body)) r = await fetch(FO_CFG.url + path, mk(false));
-  }
-  return r;
-}
-
-async function foLoad(){
-  if (!FO_LIVE){ FO_POSTS = foLocalAll(); return; }
-  const r = await foFetch('/rest/v1/forum_posts?select=*&order=created_at.asc');
-  if (!r.ok) throw new Error('load ' + r.status + ' ' + await r.text());
-  FO_POSTS = await r.json();
-}
-
-async function foInsert(row){
-  if (!FO_LIVE){
-    const a = foLocalAll();
-    const rec = Object.assign({ id: 'L' + Date.now() + Math.floor(Math.random() * 900), created_at: new Date().toISOString() }, row);
-    a.push(rec); foLocalSave(a); return rec;
-  }
-  const r = await foFetch('/rest/v1/forum_posts', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
-    body: JSON.stringify(row)
-  });
-  if (!r.ok) throw new Error('post ' + r.status + ' ' + await r.text());
-  const j = await r.json();
-  return Array.isArray(j) ? j[0] : j;
-}
-
-const foQ = () => FO_POSTS.filter(p => p.parent_id == null)
-  .sort((a, b) => String(b.created_at) > String(a.created_at) ? 1 : -1);
-const foR = id => FO_POSTS.filter(p => String(p.parent_id) === String(id))
-  .sort((a, b) => String(a.created_at) > String(b.created_at) ? 1 : -1);
-
-function foWhen(iso){
-  if (!iso) return '';
-  const d = new Date(iso); if (isNaN(d.getTime())) return '';
-  const p = n => String(n).padStart(2, '0');
-  return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
-}
-
-function foTrackName(t){
-  const L = I18N[LANG];
-  if (t && TRACKS[t]) return pickShort(TRACKS[t]);
-  return L['ak.t5'];
-}
-
-function foCard(p){
-  const L = I18N[LANG];
-  const n = foR(p.id).length;
-  const mine = foMine().includes(String(p.id));
-  const rep = n ? n + ' ' + (LANG === 'zh' ? '条回复' : (n === 1 ? 'reply' : 'replies'))
-                : (LANG === 'zh' ? '还没有回复' : 'no reply yet');
-  return `<button class="fo-card${mine ? ' mine' : ''}" type="button" data-q="${foEsc(p.id)}">`
-       +   `<div class="q">${foEsc(p.body)}</div>`
-       +   `<div class="f"><span class="tag">${mine ? '<i class="mine-dot"></i>' : ''}${foEsc(foTrackName(p.track))}</span>`
-       +   `<span class="rep${n ? '' : ' zero'}">${rep}</span></div>`
-       + `</button>`;
-}
-
-function foRenderStream(){
-  const A = $('#foRowA'), B = $('#foRowB'), empty = $('#foEmpty'), stream = $('#foStream');
-  if (!A || !B || !stream) return;
-  const L = I18N[LANG];
-  const qs = foQ();
-
-  if (!qs.length){
-    stream.style.display = 'none';
-    empty.innerHTML = `<div class="fo-empty"><b>${L['fo.empty_t']}</b><span>${L['fo.empty_s']}</span></div>`;
-    $('#foCount').textContent = '';
-    return;
-  }
-  stream.style.display = '';
-  empty.innerHTML = '';
-
-  const half = Math.ceil(qs.length / 2);
-  const left = qs.slice(0, half);
-  const right = qs.slice(half);
-  const rowB = B.parentElement;
-  if (rowB) rowB.style.display = '';
-
-  if (qs.length < 4){
-    stream.classList.add('is-static');
-    A.innerHTML = left.map(foCard).join('');
-    B.innerHTML = right.map(foCard).join('');
-    if (rowB && !right.length) rowB.style.display = 'none';
-  } else {
-    stream.classList.remove('is-static');
-    const r = right.length ? right : left;
-    const fill = arr => {
-      let out = arr.slice();
-      while (out.length < 6) out = out.concat(arr);
-      return out;
-    };
-    const mk = arr => fill(arr).map(foCard).join('');
-    A.innerHTML = mk(left) + mk(left);
-    B.innerHTML = mk(r) + mk(r);
-  }
-  $('#foCount').textContent = qs.length + (LANG === 'zh' ? ' 个问题在板上' : (qs.length === 1 ? ' question on the board' : ' questions on the board'));
-}
-
-function foBanner(){
-  const n = $('#foNote'); if (!n) return;
-  if (FO_LIVE && !FO_ERR){ n.hidden = true; return; }
-  n.hidden = false;
-  if (FO_LIVE){
-    n.innerHTML = foErrText({ message: FO_ERR });
-    return;
-  }
-  n.innerHTML = I18N[LANG]['fo.local'];
-}
-
-function foShow(){
-  const m = $('#foModal'); if (!m) return;
-  m.classList.add('on'); m.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-function foHide(){
-  const m = $('#foModal'); if (!m) return;
-  m.classList.remove('on'); m.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-  FO_OPEN = null;
-}
-
-function foOpenThread(id){
-  const L = I18N[LANG];
-  const q = FO_POSTS.find(p => String(p.id) === String(id));
-  if (!q) return;
-  FO_OPEN = id;
-  const reps = foR(id);
-  const mine = foMine().includes(String(id));
-  const pane = $('#foPane');
-  pane.innerHTML = `
-    <div class="fo-kicker"><span>${foEsc(foTrackName(q.track))}</span>${mine ? `<span>· ${L['fo.yours']}</span>` : ''}</div>
-    <p class="fo-qtext">${foEsc(q.body)}</p>
-    ${q.tried ? `<div class="fo-tried"><b>${L['fo.tried']}</b>${foEsc(q.tried)}</div>` : ''}
-    <div class="fo-reps">
-      ${reps.length ? reps.map(r => `
-        <div class="fo-rep">
-          <div class="who"><span>${foEsc(r.name || L['fo.anon'])}</span><span>${foWhen(r.created_at)}</span></div>
-          <div class="bd">${foEsc(r.body)}</div>
-        </div>`).join('') : `<div class="fo-norep">${L['fo.norep']}</div>`}
-    </div>
-    <form class="fo-cform" id="foReplyForm">
-      <div class="field">
-        <label for="foRB">${L['fo.reply_l']}</label>
-        <textarea id="foRB" placeholder="${foEsc(L['fo.reply_ph'])}"></textarea>
-      </div>
-      <div class="field">
-        <label for="foRN">${L['fo.name_l']}</label>
-        <input id="foRN" placeholder="${foEsc(L['fo.name_ph'])}">
-      </div>
-      <button class="askbtn" type="submit">${L['fo.reply_btn']}</button>
-      <div class="askmsg" id="foMsg"></div>
-    </form>`;
-  foShow();
-  const form = $('#foReplyForm');
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const msg = $('#foMsg');
-    const body = ($('#foRB').value || '').trim();
-    if (body.length < 2){ msg.className = 'askmsg err'; msg.textContent = L['fo.err_short']; return; }
-    if (FO_BUSY) return;
-    FO_BUSY = true;
-    const btn = form.querySelector('button[type="submit"]');
-    if (btn) btn.disabled = true;
-    try {
-      const rec = await foInsert({ parent_id: q.id, body,
-        name: ($('#foRN').value || '').trim() || null, is_owner: false });
-      FO_POSTS.push(rec);
-      foRenderStream();
-      foOpenThread(id);
-      const m2 = $('#foMsg'); if (m2) m2.textContent = L['fo.ok_reply'];
-    } catch (err) {
-      msg.className = 'askmsg err'; msg.textContent = foErrText(err);
-      if (btn) btn.disabled = false;
-    } finally { FO_BUSY = false; }
-  });
-}
-
-function foOpenCompose(){
-  const L = I18N[LANG];
-  FO_OPEN = null;
-  $('#foPane').innerHTML = `
-    <div class="fo-kicker"><span>${L['fo.compose_k']}</span></div>
-    <form id="foNewForm">
-      <div class="field">
-        <label for="foQB">${L['fo.q_l']}</label>
-        <textarea id="foQB" placeholder="${foEsc(L['fo.q_ph'])}"></textarea>
-        <div class="hint">${L['fo.q_h']}</div>
-      </div>
-      <div class="field">
-        <label for="foTB">${L['fo.tried_l']}</label>
-        <textarea id="foTB" placeholder="${foEsc(L['fo.tried_ph'])}"></textarea>
-      </div>
-      <div class="f2">
-        <div class="field">
-          <label for="foTS">${L['fo.track_l']}</label>
-          <select id="foTS">
-            <option value="m9709">${L['ak.t1']}</option>
-            <option value="m9231">${L['ak.t2']}</option>
-            <option value="adm">${L['ak.t3']}</option>
-            <option value="comp">${L['ak.t4']}</option>
-            <option value="other">${L['ak.t5']}</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="foNB">${L['fo.name_l']}</label>
-          <input id="foNB" placeholder="${foEsc(L['fo.name_ph'])}">
-        </div>
-      </div>
-      <button class="askbtn" type="submit">${L['fo.post']}</button>
-      <div class="askmsg" id="foMsg"></div>
-    </form>`;
-  foShow();
-  const form = $('#foNewForm');
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const msg = $('#foMsg');
-    const body = ($('#foQB').value || '').trim();
-    if (body.length < 6){ msg.className = 'askmsg err'; msg.textContent = L['fo.err_q']; $('#foQB').focus(); return; }
-    if (FO_BUSY) return;
-    FO_BUSY = true;
-    const btn = form.querySelector('button[type="submit"]');
-    if (btn) btn.disabled = true;
-    try {
-      const rec = await foInsert({
-        body, tried: ($('#foTB').value || '').trim() || null,
-        track: $('#foTS').value,
-        name: ($('#foNB').value || '').trim() || null,
-        is_owner: false
-      });
-      FO_POSTS.push(rec);
-      foMarkMine(rec.id);
-      foRenderStream();
-      foOpenThread(rec.id);
-    } catch (err) {
-      msg.className = 'askmsg err'; msg.textContent = foErrText(err);
-      if (btn) btn.disabled = false;
-    } finally { FO_BUSY = false; }
-  });
-}
-
-(function foInit(){
-  const modal = $('#foModal');
-  if (!modal) return;
-
-  document.addEventListener('click', e => {
-    const card = e.target.closest && e.target.closest('.fo-card');
-    if (card && card.dataset.q) { foOpenThread(card.dataset.q); }
-  });
-  const nb = $('#foNew');
-  if (nb) nb.addEventListener('click', foOpenCompose);
-  const xb = $('#foClose');
-  if (xb) xb.addEventListener('click', foHide);
-  modal.addEventListener('click', e => { if (e.target === modal) foHide(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') foHide(); });
-
-  foBanner();
-  foRenderStream();
-  foLoad().then(() => { FO_ERR = ''; foBanner(); foRenderStream(); })
-    .catch(err => { FO_ERR = String(err && err.message || 'net'); foBanner(); foRenderStream(); });
-})();
-
+</script>
+<script src="js/community.js"></script>
+<script>
 const io = new IntersectionObserver(es => {
   es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 }, {threshold:.1, rootMargin:'0px 0px -6% 0px'});
@@ -1670,31 +1345,13 @@ function observeAll(){
   $$('.rv, .rv-m, .rule').forEach(el => io.observe(el));
 }
 
-const cio = new IntersectionObserver(es => {
-  es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target;
-    el.classList.add('in');
-    const num = el.querySelector('.cnt');
-    if (!num) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ num.textContent = num.dataset.to; cio.unobserve(el); return; }
-    const to = +num.dataset.to, t0 = performance.now(), dur = 1700;
-    function step(now){
-      const p = Math.min(1, (now - t0) / dur);
-      const eased = 1 - Math.pow(1 - p, 4);
-      num.textContent = Math.round(to * eased).toLocaleString('en-US');
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-    cio.unobserve(el);
-  });
-}, {threshold:.35});
-
 const hero = $('#heroVideo');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let inView = true;
+let inView = true, userPaused = false;
 function syncVideo(){
-  if (!inView || document.hidden || motion.matches || navigator.connection?.saveData){
+  const restricted = motion.matches || navigator.connection?.saveData;
+  $('#motionToggle').hidden = !!restricted;
+  if (!inView || document.hidden || restricted || userPaused){
     hero.pause();
     return;
   }
@@ -1925,10 +1582,11 @@ function vwPdfMissing(h){
 /* ================= boot ================= */
 (function boot(){
   initExplore();
+  initLearning();
   if (location.hash === '#coins' || location.hash === '#method') {
     document.querySelector(location.hash).open = true;
     window.addEventListener('load', () => {
-      if (location.hash === '#coins') goTo('#explore');
+      if (location.hash === '#coins') goTo('#coins');
       if (location.hash === '#method') goTo('#method');
     }, {once:true});
   }
@@ -1938,8 +1596,7 @@ function vwPdfMissing(h){
   const param = new URL(location.href).searchParams.get('lang');
   setLang((param || saved || 'en') === 'zh' ? 'zh' : 'en');
   observeAll();
-  applyCounts();
-  $$('.stat').forEach(el => cio.observe(el));
+  animateMetrics();
 })();
 </script>
 </body>

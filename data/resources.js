@@ -270,6 +270,11 @@ const HANDOUTS = [
 
 const QOTW = [
   {tag:{en:"9709 · Paper 3 · integration", zh:"9709 · Paper 3 · 积分"},
+   hints:[
+     {en:"Which logarithm has derivative 1/x on both sides of zero?",zh:"哪个对数函数在零的两侧导数都是 1/x？"},
+     {en:"For (b), evaluate at both endpoints. For (c), compare the numerator with the derivative of the denominator.",zh:"第 (b) 问代入上下限。第 (c) 问比较分子与分母的导数。"},
+     {en:"Set u = x² + 1. Then x dx = du/2. Keep the factor of one half.",zh:"令 u = x² + 1，则 x dx = du/2。别漏掉系数二分之一。"}
+   ],
    en:"Three integrals that are all the same integral",
    zh:"来源于同一知识点的三道常考积分",
    bEn:"(a) \\(\\int \\frac{1}{x}\\,dx\\) &nbsp; (b) \\(\\int_1^e \\frac{1}{x}\\,dx\\) &nbsp; (c) \\(\\int \\frac{x}{x^2+1}\\,dx\\)<br>Nothing here needs a trick. The third one is the first one wearing a hat.",
@@ -280,6 +285,11 @@ const QOTW = [
    aZh:"<b>(a) \\(\\ln|x|+C\\)。</b>绝对值不是装饰：1/x 在 0 的两侧都有定义，ln x 没有。9709 给的上下限基本都是正的，写 ln x 一般扣不到分，但加了绝对值永远不会错。<br><b>(b) 1。</b>\\([\\ln x]_1^e=\\ln e-\\ln 1=1-0=1\\)。定积分没有 +C；另外 ln 1 = 0 这一步是抢时间的重灾区。<br><b>(c) \\(\\frac12\\ln(x^2+1)+C\\)。</b>令 u = x²+1，du = 2x dx，所以 x dx = ½ du，原式就是 \\(\\frac12\\int\\frac{du}{u}\\)。这次不用绝对值，因为 x²+1 对任何实数都大于 0。<br><b>这三道考的其实是同一件事：</b>\\(\\int\\frac{du}{u}\\)。(c) 之所以看着不一样，只是因为 du 藏在上面那个 x 里。看到分式，先问分子是不是分母的导数，再动手。"},
 
   {tag:{en:"BMO1 2026 · Problem 1", zh:"BMO1 2026 · 第 1 题"},
+   hints:[
+     {en:"Fix the smallest and largest red numbers, p and r.",zh:"先固定最小和最大的红数 p 和 r。"},
+     {en:"The interval contains r − p + 1 integers. Compare that with the required number of reds.",zh:"区间内共有 r − p + 1 个整数，与条件所需的红数个数比较。"},
+     {en:"Choose the two red endpoints and the unique blue number between them. Is the rest forced?",zh:"选出两个红色端点和中间唯一的蓝数。其余颜色是否都确定了？"}
+   ],
    en:"26 numbers, two colours, exactly one hole",
    zh:"26 个数，两种颜色，中间只空一格",
    bEn:"Each of 1, 2, 3, …, 26 is coloured red or blue, and at least two are red. The colouring is <i>snug</i> if (largest red) − (smallest red) equals the number of red numbers. How many snug colourings are there?",
@@ -292,29 +302,18 @@ const QOTW = [
 ];
 
 const FAQ = [
-  {q:{en:"Does it cost anything?", zh:"要钱吗？"},
-   a:{en:"No. No account, no fee, no ads. The recordings sit on Bilibili and on YouTube; the rest of the site is one HTML file.",
-      zh:"不用注册，不收费，也没有广告。视频 B 站和 YouTube 都有，讲义的纸质版内容也可以来找我要或者来提问～"}},
-  {q:{en:"Why can I not download the handouts?", zh:"讲义为什么不能下载？"},
-   a:{en:"Because those pages only work while they are being talked through. A copy on your phone is a page of symbols with nothing attached to it. Come to a session and you get the paper itself.",
-      zh:"纸质资料为版权所有，而且如果对某处有疑虑欢迎随时来找我提问～"}},
-  {q:{en:"I do not go to this school. Can I still use it?", zh:"我不是这个学校的，能看吗？"},
-   a:{en:"Yes. The recordings, the board and the two questions a week are open to anyone. Only the handouts are limited to the school, because they follow the class schedule.",
-      zh:"能。视频、提问板、每周两题都对外开放，只有讲义限定校内，因为它跟着课程进度走。"}},
-  {q:{en:"How often is it updated?", zh:"多久更新一次？"},
-   a:{en:"Two questions every Monday, without fail. Lectures follow the teaching, usually one or two a week during term. Numbers on the front page count the lists, so they move when the lists do.",
-      zh:"每周一两道题，都会更新，视频跟着上课走，学期里一般一周一到两讲。首页的数字是从清单里数出来的，清单变了它就变。"}},
-  {q:{en:"How long before a question I send gets answered?", zh:"我提的问题多久会回？"},
-   a:{en:"Within a week, on the board. If it turns out to be a question other people are stuck on too, it becomes a lecture instead of a reply.",
-      zh:"一周之内，会回到提问板上。如果发现别人也卡在同一处，它就干脆变成一讲视频，而不只是一条回复。"}}
+  {q:{en:"Do I need an account?",zh:"需要注册吗？"},
+   a:{en:"No. The site is free to use. Recordings open on external video platforms.",zh:"无需注册，本站免费。录像在外部视频平台播放。"}},
+  {q:{en:"Can I download or print materials?",zh:"可以下载和打印资料吗？"},
+   a:{en:"The coin worksheet can be saved and printed for study. Other materials remain view-only unless marked otherwise.",zh:"硬币练习单可以保存和打印供学习使用。其他资料除另有标注外仅供在线阅读。"}},
+  {q:{en:"Can I study here outside the school?",zh:"外校学生也能使用吗？"},
+   a:{en:"Yes. You can use the problems, recordings and discussion board. Please follow each resource’s use terms.",zh:"可以使用习题、录像和讨论板。请遵守每份资料的使用说明。"}},
+  {q:{en:"When are materials added?",zh:"什么时候更新？"},
+   a:{en:"See the project journal for completed updates. There is no fixed publishing schedule.",zh:"已完成的更新详见项目日志。本站不设固定更新周期。"}},
+  {q:{en:"When will my question be answered?",zh:"提问后多久有回复？"},
+   a:{en:"Replies come from the community. There is no guaranteed response time. Keep personal information off the board.",zh:"由社区成员自愿回复，没有固定时限。请勿公开个人信息。"}}
 ];
 
-/* ------------------------------------------------------------------
-   记录。只写做完的东西，按时间倒序，最新的一条在最上面。
-   加一条就复制一段 {d:"2026 · 12", en:"...", zh:"..."}，日期用「年 · 月」。
-   不要写计划、不要写估计、不要写「帮助了多少人」——这一栏的作用是
-   让人相信上面那些数字，写一句不实的话就全废了。
------------------------------------------------------------------- */
 const LOG = [
   {d:"2026 · 12",
    en:"9231 chapter 22, integration — trigonometric and hyperbolic substitutions, integration by parts, the inverse hyperbolic forms, reduction formulae, then arc length and surface of revolution, and the convergence tests: integral, comparison, p-series and the logarithmic cases. Three pages.",
@@ -353,8 +352,8 @@ const LOG = [
    en:"First lecture recorded: 9231, summation of series. Twenty-seven minutes, on Bilibili and on YouTube.",
    zh:"第一讲录完：9231 级数求和，27 分钟，B 站和 YouTube 都有"},
   {d:"2026 · 11",
-   en:"The question board opened. No account, no email address, nothing recorded about who asked.",
-   zh:"提问板论坛开放，可接受匿名提问，会在每周查看并回复"},
+   en:"The public question board opened.",
+   zh:"公开提问板开放。"},
   {d:"2026 · 10",
    en:"The site itself: one HTML file, English and Chinese, no accounts and no analytics.",
    zh:"网站建成，中英双语便于同学们双语的学习需求，无需账号登录便于知识的传播与普及"},
