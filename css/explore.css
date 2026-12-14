@@ -21,7 +21,6 @@ section{scroll-margin-top:72px}
 .qcard p,details.ans .inner{font-size:15px;color:#eee9f3}
 .katex-display{overflow:auto hidden;padding:5px 0}
 .qcard .katex{font-size:1.1em}
-.stat .k,.stat .ksplit,.founder{color:#e1d7e9}
 .hbody .m,.vmeta,.chip{font-size:12.5px}
 :focus-visible{outline:3px solid #c98b23;outline-offset:4px}
 @media(max-width:1040px){
@@ -45,10 +44,8 @@ section{scroll-margin-top:72px}
 }
 @media(max-width:520px){
  .brand-txt span{display:none}
- .crest{width:26px;height:34px}
  .lang button{padding:7px}
  .topbar,.topbar.solid{gap:4px;padding:8px}
- .stat .k,.stat .ksplit{font-size:10px;letter-spacing:0}
 }
 .searchBack{display:inline-block;margin-bottom:18px;text-decoration:underline}
 .qcard .katex{max-width:100%;display:inline-block;vertical-align:middle;overflow-x:auto;overflow-y:hidden;padding:4px 0}
@@ -56,7 +53,6 @@ section{scroll-margin-top:72px}
  .qcard{padding:24px 8px}
  .labbox .katex{font-size:1em}
 }
-.featureLink{display:inline-block;border-bottom:1px solid currentColor;color:var(--gold);padding:6px 0;font-size:16px}
 #explore{padding:clamp(30px,4vw,55px) 0}
 #explore .display{margin-bottom:12px}
 #coins summary,.history summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -69,8 +65,6 @@ section{scroll-margin-top:72px}
 .study{margin-top:32px}
 .study h3{font:500 26px var(--serif);color:var(--royal);margin-bottom:12px}
 .labbox .worked{margin-bottom:14px}
-.projectLinks{display:flex;flex-wrap:wrap;gap:12px 26px;color:var(--gold);margin-bottom:32px}
-.projectLinks a{text-decoration:underline;text-underline-offset:5px}
 .history{border-top:1px solid #ffffff42;scroll-margin-top:80px}
 .history summary{padding:18px 0;font:20px var(--serif)}
 .history .prose p{max-width:48em;margin-bottom:1em}
@@ -78,5 +72,4 @@ section{scroll-margin-top:72px}
 #moreNotes:not([hidden]){display:block;margin:28px auto 0;padding:12px 24px}
 @media(max-width:700px){
  #coins summary{flex-direction:column;align-items:flex-start}
- .hero-title mark{white-space:normal}
 }

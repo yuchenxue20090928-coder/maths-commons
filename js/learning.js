@@ -43,15 +43,9 @@ function renderArticles() {
   if (window.renderMathInElement) renderMathInElement(list,{trust:false,throwOnError:false});
 }
 
-function updateMotionLabel(){
-  $('#motionToggle').textContent = LANG === 'zh'
-    ? (userPaused ? '播放背景' : '暂停背景') : (userPaused ? 'Play video' : 'Pause video');
-}
-
 function refreshLearning(){
   renderMetrics();
   renderArticles();
-  updateMotionLabel();
   for (const link of $$('[data-about],#worksheet')){
     const url = new URL(link.href);
     url.searchParams.set('lang',LANG);
@@ -67,11 +61,6 @@ function refreshLearning(){
 }
 
 function initLearning(){
-  $('#motionToggle').onclick = () => {
-    userPaused = !userPaused;
-    updateMotionLabel();
-    syncVideo();
-  };
   $('#qgrid').addEventListener('click', event=>{
     const button = event.target.closest('[data-hint]');
     if (!button) return;

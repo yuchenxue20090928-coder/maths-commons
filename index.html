@@ -69,73 +69,6 @@ img{max-width:100%}
 @media(max-width:1040px){.nav{display:none}.topbar{padding:12px 18px}.topbar.solid{padding:9px 18px}
   .brand-txt b{font-size:14.5px}.brand-txt span{font-size:8px}}
 
-/* ================= hero ================= */
-.hero{position:relative;min-height:clamp(420px,60svh,640px);background:var(--royal);color:#fff;overflow:hidden;
-  display:flex;flex-direction:column;justify-content:flex-end}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:.72;filter:saturate(.82) contrast(1.1) brightness(.82);
-  transform:scale(1.06);will-change:transform}
-.hero-veil{position:absolute;inset:0;z-index:1;
-  background:
-    linear-gradient(102deg,rgba(32,3,68,.97) 0%,rgba(32,3,68,.92) 34%,rgba(32,3,68,.52) 62%,rgba(32,3,68,.42) 82%,rgba(32,3,68,.7) 100%),
-    radial-gradient(70% 55% at 82% 12%,rgba(255,238,176,.13),transparent 62%)}
-.hero-frame{position:absolute;inset:16px;z-index:2;border:1px solid rgba(255,238,176,.16);pointer-events:none}
-.hero-inner{position:relative;z-index:3;width:100%;max-width:1280px;margin:0 auto;
-  padding:132px 40px 0;display:grid;grid-template-columns:1fr 350px;gap:54px;align-items:center;flex:1}
-@media(max-width:1100px){.hero-inner{grid-template-columns:1fr;gap:34px;padding:104px 20px 0}}
-.kicker{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);
-  margin-bottom:20px;display:flex;align-items:center;gap:13px}
-.kicker::before{content:"";width:30px;height:1px;background:var(--gold);display:block;
-  animation:grow 1.4s var(--ease) both}
-@keyframes grow{from{width:0}}
-h1.hero-title{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.3vw,3.5rem);
-  line-height:1.19;letter-spacing:-.018em;margin:0 0 22px;max-width:15em}
-h1.hero-title mark{background:none;color:var(--gold);position:relative;white-space:nowrap;isolation:isolate}
-h1.hero-title mark::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.02em;height:.4em;
-  background:linear-gradient(90deg,rgba(255,238,176,.26),rgba(255,238,176,.08));
-  transform:scaleX(0);transform-origin:left;z-index:-1;
-  animation:swipe 1.3s var(--ease) forwards .55s}
-@keyframes swipe{to{transform:scaleX(1)}}
-.lede{max-width:33em;font-size:15px;line-height:1.88;color:rgba(255,255,255,.76);margin:0 0 20px}
-.lede em{color:var(--gold);font-style:normal}
-.founder{font-size:11.6px;letter-spacing:.05em;color:rgba(255,238,176,.62);margin:0 0 30px;
-  padding-left:12px;border-left:1px solid rgba(255,238,176,.3);max-width:32em;line-height:1.75}
-.tracks-hero{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
-.tracks-hero span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-  border:1px solid rgba(255,238,176,.28);color:rgba(255,238,176,.85);border-radius:100px;padding:5px 13px;
-  transition:.35s var(--ease)}
-.tracks-hero span:hover{background:var(--gold);color:var(--royal);border-color:var(--gold)}
-
-.finder{position:relative;background:rgba(32,3,68,.5);border:1px solid rgba(255,238,176,.45);border-radius:4px;
-  padding:26px 24px 24px;backdrop-filter:blur(14px);box-shadow:0 30px 70px -34px rgba(0,0,0,.9)}
-.finder::before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,238,176,.14);border-radius:2px;pointer-events:none}
-.finder .lab{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
-  margin-bottom:14px;display:block}
-.finder select{width:100%;appearance:none;background:rgba(255,238,176,.08);
-  border:1px solid rgba(255,238,176,.42);border-radius:2px;color:#fff;font-family:var(--serif);
-  font-size:17px;padding:14px 42px 14px 14px;cursor:pointer;outline:none;transition:.35s var(--ease)}
-.finder select:hover,.finder select:focus{border-color:var(--gold);background:rgba(255,238,176,.16)}
-.finder select option{color:var(--royal);background:#fff;font-family:var(--sans)}
-.finder .arrow{position:absolute;right:36px;margin-top:-38px;pointer-events:none;color:var(--gold);font-size:11px}
-.finder .quick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:13px}
-.finder .quick a{font-size:10.4px;letter-spacing:.04em;line-height:1.4;text-align:center;padding:9px 5px;display:flex;align-items:center;justify-content:center;min-height:36px;
-  border:1px solid rgba(255,238,176,.18);border-radius:2px;color:rgba(255,255,255,.78);transition:.3s var(--ease)}
-.finder .quick a:hover{background:var(--gold);color:var(--royal);border-color:var(--gold);font-weight:600}
-
-/* this-week bar inside hero */
-.weekbar{position:relative;z-index:3;max-width:1280px;margin:0 auto;width:100%;
-  padding:0 40px 34px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-@media(max-width:1100px){.weekbar{padding:0 20px 26px}}
-.weekbar .tag{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);
-  display:flex;align-items:center;gap:9px;white-space:nowrap}
-.weekbar .tag i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block;
-  box-shadow:0 0 12px var(--gold);animation:pulse 2.4s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
-.weekbar a{font-size:12.6px;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,238,176,.3);
-  padding-bottom:2px;transition:.3s var(--ease)}
-.weekbar a:hover{color:var(--gold);border-color:var(--gold)}
-.weekbar .sep{color:rgba(255,255,255,.22)}
-
 /* ================= reveal system ================= */
 .rv{opacity:0;transform:translateY(30px);
   transition:opacity 1s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s)}
@@ -146,40 +79,6 @@ h1.hero-title mark::after{content:"";position:absolute;left:-2px;right:-2px;bott
 .rule{height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;
   transition:transform 1.3s var(--ease) var(--d,0s)}
 .rule.in{transform:scaleX(1)}
-
-/* ================= stats ================= */
-.stats{background:var(--royal);color:#fff;padding:0;position:relative;overflow:hidden}
-.stats::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(70% 120% at 50% 0%,rgba(255,238,176,.09),transparent 70%)}
-.stats .wrap{position:relative;display:grid;grid-template-columns:repeat(3,1fr);
-  border-top:1px solid rgba(255,238,176,.22)}
-.stat{padding:44px 26px 42px;border-right:1px solid rgba(255,238,176,.14);overflow:hidden}
-.stat:last-child{border-right:0}
-.stat .v{font-family:var(--serif);font-size:clamp(2.3rem,4.4vw,3.7rem);line-height:.95;
-  letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--gold);
-  text-shadow:0 0 36px rgba(255,238,176,.5),0 0 90px rgba(255,238,176,.2);
-  transform:translateX(-64px);opacity:0;clip-path:inset(0 100% 0 0);
-  transition:transform 1.05s var(--ease),opacity .85s var(--ease),clip-path 1.05s var(--ease)}
-.stat:nth-child(even) .v{transform:translateX(64px);clip-path:inset(0 0 0 100%)}
-.stat.in .v{transform:none;opacity:1;clip-path:inset(0 0 0 0)}
-.stat .v small{font-size:.36em;color:var(--orange);margin-left:4px;letter-spacing:0;
-  text-shadow:0 0 22px rgba(242,162,44,.65)}
-.stat .k{font-size:10.6px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.42);
-  margin-top:14px;transform:translateX(-34px);opacity:0;
-  transition:transform 1s var(--ease) .14s,opacity .85s var(--ease) .14s}
-.stat:nth-child(even) .k{transform:translateX(34px)}
-.stat.in .k{transform:none;opacity:1}
-.stat .ksplit{font-size:10px;letter-spacing:.05em;color:rgba(255,255,255,.4);
-  margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap;
-  transform:translateX(-34px);opacity:0;
-  transition:transform 1s var(--ease) .22s,opacity .85s var(--ease) .22s}
-.stat:nth-child(even) .ksplit{transform:translateX(34px)}
-.stat.in .ksplit{transform:none;opacity:1}
-@media(max-width:900px){.stats .wrap{grid-template-columns:repeat(3,1fr)}
-  .stat{padding:28px 12px}
-  .stat .v{font-size:clamp(1.7rem,7vw,2.4rem)}
-  .stat .k{font-size:8.6px;letter-spacing:.1em;margin-top:10px}
-  .stat .ksplit{font-size:8px;letter-spacing:0;margin-top:5px;white-space:normal}}
 
 /* ================= sections ================= */
 section{padding:98px 0;scroll-margin-top:68px;position:relative}
@@ -431,33 +330,6 @@ details.ans .inner b{color:var(--gold)}
   .log-note{font-size:11.8px;margin-top:20px}
 }
 
-/* ================= why ================= */
-.why-lead{font-family:var(--serif);font-size:clamp(1.04rem,1.5vw,1.3rem);line-height:1.82;
-  color:var(--text);max-width:43em;margin:28px 0 60px;letter-spacing:.002em}
-.why-body{display:grid;grid-template-columns:.72fr 1.55fr;gap:62px;align-items:start}
-.why-aside{position:sticky;top:104px}
-.why-k{font-size:9.6px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-3);
-  margin-bottom:15px}
-.why-aside .pull{margin:0;border-left:2px solid var(--gold-3);padding:2px 0 2px 22px;
-  font-family:var(--serif);font-size:clamp(1.12rem,1.75vw,1.42rem);line-height:1.56;color:var(--text)}
-.why-main{max-width:38em}
-.why-main .prose{font-size:14.8px;line-height:1.98;color:var(--text-2)}
-.why-main .prose p{margin:0 0 20px}
-.why-main .prose p:first-child{margin-top:0}
-.why-main .prose p:last-child{margin-bottom:0}
-.why-main .prose strong{color:var(--text);font-weight:600}
-.why-close{margin:32px 0 0;padding-top:26px;border-top:1px solid var(--line);
-  font-size:13.4px;line-height:1.9;color:var(--muted)}
-@media(max-width:900px){
-  .why-lead{font-size:1rem;line-height:1.86;margin:20px 0 36px}
-  .why-body{grid-template-columns:1fr;gap:28px}
-  .why-aside{position:static}
-  .why-aside .pull{font-size:1rem;padding-left:18px}
-  .why-main{max-width:none}
-  .why-main .prose{font-size:14.2px;line-height:1.94}
-  .why-close{margin-top:26px;padding-top:20px;font-size:12.8px}
-}
-
 /* ================= footer ================= */
 footer{background:var(--royal);color:rgba(255,255,255,.6);padding:56px 0 38px;font-size:12.6px;
   border-top:1px solid rgba(255,238,176,.16)}
@@ -622,6 +494,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="css/learning.css">
+<link rel="stylesheet" href="css/college.css">
 </head>
 <body>
 <a class="skip" href="#learn" data-en="Skip to learning resources" data-zh="跳至学习资料">Skip to learning resources</a>
@@ -630,7 +503,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 <!-- ================= TOP BAR ================= -->
 <div class="topbar" id="topbar">
   <a class="brand" href="#top">
-    <svg class="crest" viewBox="0 0 100 120" role="img" aria-label="Maths Commons crest">
+    <svg class="crest" viewBox="0 0 100 120" aria-hidden="true">
       <path d="M28.0,14.4 L29.1,17.5 L32.4,17.6 L29.8,19.6 L30.7,22.7 L28.0,20.9 L25.3,22.7 L26.2,19.6 L23.6,17.6 L26.9,17.5 Z" fill="#ffeeb0"/>
       <path d="M50.0,10.9 L51.1,14.0 L54.4,14.1 L51.8,16.1 L52.7,19.2 L50.0,17.4 L47.3,19.2 L48.2,16.1 L45.6,14.1 L48.9,14.0 Z" fill="#ffeeb0"/>
       <path d="M72.0,14.4 L73.1,17.5 L76.4,17.6 L73.8,19.6 L74.7,22.7 L72.0,20.9 L69.3,22.7 L70.2,19.6 L67.6,17.6 L70.9,17.5 Z" fill="#ffeeb0"/>
@@ -649,7 +522,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
     <a href="#learn" data-en="Learn" data-zh="学习">Learn</a>
     <a href="#explore" data-en="Explore" data-zh="探索">Explore</a>
     <a href="#community" data-en="Community" data-zh="社区">Community</a>
-    <a href="#impact" data-en="Impact" data-zh="项目成果">Impact</a>
+    <a href="#impact" data-en="Journal" data-zh="项目记录">Journal</a>
     <a href="about.html" data-about data-en="About" data-zh="关于">About</a>
   </nav>
 
@@ -664,59 +537,23 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
   <video class="hero-video" id="heroVideo" muted playsinline loop preload="none" aria-hidden="true"
          data-src="assets/hero-study.mp4" poster="assets/hero-study.jpg"></video>
   <div class="hero-veil"></div>
-  <div class="hero-frame"></div>
-
   <div class="hero-inner">
-    <div>
-      <div class="kicker" data-i18n="hero.kicker">9709 · 9231 · Admission tests · Competitions &amp; olympiads</div>
-      <h1 class="hero-title" data-i18n-html="hero.title">
-        Mathematics,<br>in <mark>one place</mark>,<br>for all three years
-      </h1>
-      <p class="lede" data-i18n="hero.lede"></p>
-      <p class="founder" data-i18n="hero.founder"></p>
-      <a class="featureLink" href="#coins" data-en="Explore the 1996 coin problem →" data-zh="探索 1996 硬币问题 →"></a>
-    </div>
-
-    <aside class="finder">
-      <label class="lab" for="finderSel" data-i18n="finder.lab">I am looking for</label>
-      <select id="finderSel" onchange="if(this.value)goTo(this.value);this.selectedIndex=0">
-        <option value="" data-i18n="finder.ph">Choose a section</option>
-        <option value="#learn" data-en="Learn · Courses" data-zh="学习 · 课程"></option>
-        <option value="#explore" data-en="Mathematical explorations" data-zh="数学探索"></option>
-        <option value="#community" data-en="Community" data-zh="社区"></option>
-        <option value="#weekly" data-i18n="finder.o0">Practice problems</option>
-        <option value="#handouts" data-i18n="finder.o2">Handouts &amp; notes</option>
-        <option value="#lectures" data-i18n="finder.o1">Lecture recordings</option>
-        <option value="#ask" data-i18n="finder.o5">Ask a question</option>
-        <option value="#impact" data-i18n="finder.o4">Impact</option>
-      </select>
-      <span class="arrow">▾</span>
-      <div class="quick">
-        <a href="#handouts" data-course="m9709">9709</a>
-        <a href="#handouts" data-course="m9231">9231</a>
-        <a href="#handouts" data-course="adm" data-i18n="track.adm">Admission tests</a>
-        <a href="#handouts" data-course="comp" data-i18n="track.comp">Competitions &amp; olympiads</a>
-      </div>
-    </aside>
+    <h1 class="hero-title" data-i18n-html="hero.title">Mathematics,<br><mark>worked out together</mark></h1>
+    <p data-en="A student-led mathematics community" data-zh="由学生创办的数学共同体"></p>
   </div>
-
-
-  <div class="weekbar">
-    <button id="motionToggle" type="button" hidden></button>
-    <span class="tag"><i></i><span data-i18n="wb.tag">Practice</span></span>
-    <a href="#weekly" data-i18n="wb.q1">9709 · three integrals, one idea</a>
-    <span class="sep">/</span>
-    <a href="#weekly" data-i18n="wb.q2">BMO1 2026 · the gap that is the answer</a>
-  </div>
+  <a class="descend" href="#learn" aria-label="Learn">
+    <svg width="26" height="40" viewBox="0 0 26 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M13 1v36M2 26l11 11 11-11"/>
+    </svg>
+  </a>
 </header>
 
 <main>
 <div id="stats" class="stats">
   <div class="wrap">
-    <a href="#impact" class="stat"><div class="v" aria-hidden="true"></div><div class="k"></div></a>
-    <a href="#impact" class="stat"><div class="v" aria-hidden="true"></div><div class="k"></div></a>
-    <a href="#impact" class="stat"><div class="v" aria-hidden="true"></div><div class="k"></div><div id="statSplit" class="ksplit"></div>
-      <small id="statDate"></small></a>
+    <a href="#handouts" class="stat"><div class="v" aria-hidden="true"></div><div class="k"></div></a>
+    <a href="#lectures" class="stat"><div class="v" aria-hidden="true"></div><div class="k"></div></a>
+    <a href="#lectures" class="stat"><div class="v" aria-hidden="true"></div><div class="k"></div></a>
   </div>
 </div>
 <div id="learn" role="region" aria-labelledby="learnTitle">
@@ -728,7 +565,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
     <p class="subline rv" data-i18n="tr.sub"></p>
     <div class="shortcuts"><a href="#handouts" data-i18n="nav.handouts">Handouts</a>
       <a href="#lectures" data-i18n="nav.lectures">Lectures</a>
-      <a href="#weekly" data-i18n="nav.weekly">Problems</a></div>
+      <a href="#weekly" data-i18n="nav.weekly">Problems</a>
+      <a class="featureLink" href="#coins" data-en="The 1996 coin problem" data-zh="1996 硬币问题"></a></div>
     <div class="idx" id="idx"></div>
   </div>
 </section>
@@ -738,7 +576,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
   <div class="wrap">
     <div class="eyebrow rv" data-i18n="ho.eb">Handouts &amp; notes</div>
     <h2 class="display rv" data-i18n-html="ho.h">Read them here. <span class="thin">That is the deal.</span></h2>
-    <p class="subline rv" data-i18n="ho.sub"></p>
+
     <div class="catalog">
       <input type="search" id="lookup">
       <button type="button" id="resetSearch" data-en="Reset" data-zh="重置"></button>
@@ -757,8 +595,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
   <div class="wrap">
     <div class="eyebrow rv" data-i18n="lec.eb">Lecture recordings</div>
     <h2 class="display rv" data-i18n-html="lec.h">Every lecture, <span class="thin">filed by code</span></h2>
-    <p class="subline rv" data-i18n="lec.sub"></p>
-    <a class="searchBack" href="#handouts" data-en="Edit search ↑" data-zh="调整搜索 ↑"></a>
+    <a class="searchBack" href="#handouts" data-en="Search the library ↑" data-zh="搜索全部资料 ↑"></a>
+
     <div class="filters rv" id="filters"></div>
     <p class="resultCount" role="status" id="vgridStatus"></p>
     <div class="vgrid" id="vgrid"></div>
@@ -825,15 +663,15 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
     <div class="eyebrow" data-en="Community" data-zh="社区"></div>
     <h2 class="display" data-en="Study together" data-zh="一起学数学"></h2>
     <div class="communityLinks">
-      <a href="#coins" data-en="Recorded session · Generating functions →" data-zh="教学回放 · 生成函数 →"></a>
+      <a href="#coins" data-en="Generating functions lecture →" data-zh="教学回放 · 生成函数 →"></a>
       <a href="#ask" data-en="Ask or answer a question →" data-zh="提问或回答 →"></a>
-      <a href="about.html#contribute" data-about data-en="Give feedback or contribute →" data-zh="反馈与投稿 →"></a>
+      <a href="about.html#contribute" data-about data-en="Feedback and contributions →" data-zh="反馈与投稿 →"></a>
     </div>
   </div>
 </section>
 <section id="ask">
   <div class="wrap">
-    <div class="eyebrow rv" data-i18n="fo.eb">The board</div>
+
     <h2 class="display rv" data-i18n-html="fo.h"></h2>
     <p class="subline rv" data-i18n="fo.sub"></p>
 
@@ -865,18 +703,6 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
   <div class="wrap">
     <div class="eyebrow rv" data-i18n="lg.eb">Log</div>
     <h2 class="display rv" data-i18n-html="lg.h"></h2>
-    <p class="subline rv" data-i18n="lg.sub"></p>
-    <dl id="metrics"></dl>
-    <table class="plays">
-      <caption id="viewDate"></caption>
-      <thead><tr><th data-en="Lecture" data-zh="讲座"></th><th>YouTube</th><th>Bilibili</th></tr></thead>
-      <tbody id="viewRows"></tbody>
-    </table>
-    <div class="projectLinks">
-      <a href="#coins" data-en="Generating functions lecture" data-zh="生成函数专题"></a>
-      <a href="#ask" data-en="Peer questions" data-zh="同学提问"></a>
-      <a href="#handouts" data-en="Teaching materials" data-zh="教学资料"></a>
-    </div>
     <details class="history" id="method">
       <summary data-en="Why I started Maths Commons" data-zh="我为什么创办 Maths Commons"></summary>
       <div class="prose" data-i18n-html="wy.body"></div>
@@ -885,7 +711,6 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
       <summary data-en="Full project journal" data-zh="完整更新记录"></summary>
       <div class="log" id="log"></div>
     </details>
-    <p class="log-note rv" data-i18n="lg.note"></p>
   </div>
 </section>
 
@@ -928,7 +753,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
       <h4 data-i18n="ft.h2">Contact</h4>
       <a href="about.html" data-about data-en="About the project" data-zh="关于项目"></a>
       <a href="about.html#contribute" data-about data-en="Feedback and contributions" data-zh="反馈与投稿"></a>
-      <a href="#impact" data-en="Impact" data-zh="项目成果"></a>
+      <a href="#impact" data-en="Journal" data-zh="项目记录"></a>
     </div>
   </div>
   <div class="wrap" style="display:block">
@@ -974,19 +799,10 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 const I18N = {
   en: {
     "nav.weekly":"Problems","nav.lectures":"Lectures","nav.handouts":"Handouts",
-    "nav.ask":"Board","nav.impact":"Impact",
+    "nav.ask":"Board","nav.impact":"Journal",
     "brandSub":"Cambridge A-Level Centre · est. 2026",
-    "hero.kicker":"9709 · 9231 · Admission tests · Competitions &amp; olympiads",
-    "hero.title":"Mathematics,<br><mark>worked out</mark><br>together.",
-    "hero.lede":"I started Maths Commons to share the notes I write, the lectures I give and the questions we work through together.",
-    "hero.founder":"Founded and run by one student since 2026 · HFLS Cambridge A-Level Centre · Grades 10–12",
-    "finder.lab":"I am looking for","finder.ph":"Choose a section",
-    "finder.o0":"Practice problems","finder.o1":"Lecture recordings",
-    "finder.o2":"Handouts &amp; notes","finder.o4":"Project & journal",
-    "finder.o5":"Ask a question",
-    "wb.tag":"Practice","wb.q1":"9709 · three integrals, one idea",
-    "wb.q2":"BMO1 2026 · the gap that is the answer",
-    "qw.eb":"Practice","qw.h":"Two problems to try",
+    "hero.title":"Mathematics,<br><mark>worked out together</mark>",
+    "qw.eb":"Learn · Practice","qw.h":"Two problems to try",
     "qw.sub":"Try each problem first. Reveal one hint at a time or check the complete solution.",
     "tr.eb":"Learn","tr.h":"Browse by course",
     "tr.sub":"Choose a course to filter notes and recordings together.",
@@ -999,7 +815,7 @@ const I18N = {
     "idx.3d":"Follow the STEP lecture slides on generating functions.",
     "idx.4t":"Competitions &amp; olympiads","idx.4s":"AMC · AIME · BMO",
     "idx.4d":"Invariants, extremal principle, construction — taught from problems you cannot yet do.",
-    "lec.eb":"Lecture recordings","lec.h":"Recorded lectures",
+    "lec.eb":"Learn · Video","lec.h":"Recorded lectures",
     "lec.sub":"Watch on Bilibili or YouTube.",
     "ho.eb":"Handouts &amp; notes","ho.h":"Browse the notes",
     "ho.sub":"Search both notes and lectures in English or Chinese. For a paper copy, ask at a session.",
@@ -1008,17 +824,11 @@ const I18N = {
     "vw.pdfblocked_s":"The page you are looking at is served by a preview that only passes through images and HTML, so the PDF request comes back as “not found”. On the published site the same file opens normally. Use the link below to open the PDF directly.",
     "vw.pdfopen":"Open the PDF directly",
     "vw.pdfblocked_h":"<b>PDF</b><span>Blocked in this preview only</span><span>Esc closes</span>",
-    "lg.eb":"Maths Commons · Since September 2026","lg.h":"Impact",
-    "lg.sub":"These counts describe published resources. We have no verified figures for learners reached, attendance or learning gains.",
-    "lg.note":"Counts come from this site’s catalogue. The journal is a record of project updates.",
-    "wy.eb":"The idea","wy.h":'Why <span class="thin">Maths Commons?</span>',
-    "wy.lead":"Maths is more than a collection of formulas and techniques. It is about learning to think, asking the right questions, and finding your own way through a problem.",
-    "wy.k":"The premise","wy.pull":"Understanding should come before memorising.",
+    "lg.eb":"Maths Commons · Since September 2026","lg.h":"Project journal",
     "wy.body":'<p>Maths Commons was created to make that process a little more accessible: a place to share mathematical ideas, explore interesting problems, and make learning resources available to anyone who wants to go a little further.</p><p>Here you will find lecture videos, handouts and discussions across different areas of mathematics, particularly Cambridge A-Level Mathematics and Further Mathematics.</p><p>But there is a thought behind how things are taught here. Rather than introducing a technique and immediately showing where it can be used, we prefer to start with a problem. Give it some thought. Try a few approaches. See where your current understanding takes you. Then, when the need for a new idea becomes clear, we introduce it.</p><p>The aim is not simply to help you get through the next question. It is to help you recognise familiar ideas in unfamiliar problems, develop your own mathematical intuition, and become a more independent thinker.</p>',
-    "wy.close":"Maths Commons is a growing collection of ideas, resources and experiences. There is always more to explore.",
     "ak.t1":"9709 · Mathematics","ak.t2":"9231 · Further Mathematics",
     "ak.t3":"Admission tests","ak.t4":"Competitions &amp; olympiads","ak.t5":"Something else",
-    "fo.eb":"The board",
+    "fo.eb":"Discussion",
     "fo.h":"Question board",
     "fo.sub":"Posts and replies are public. Share the mathematics only. Leave out names, contact details and identifying information.",
     "fo.new":"Ask or give feedback",
@@ -1051,18 +861,9 @@ const I18N = {
   },
   zh: {
     "nav.weekly":"习题","nav.lectures":"视频","nav.handouts":"讲义",
-    "nav.ask":"提问板","nav.impact":"项目成果",
+    "nav.ask":"提问板","nav.impact":"项目记录",
     "brandSub":"剑桥国际高中 · 始于 2026",
-    "hero.kicker":"9709 · 9231 · 入学考试 · 竞赛与奥赛",
     "hero.title":"一起把数学<br><mark>想明白</mark>",
-    "hero.lede":"我创办 Maths Commons，把自己写的讲义、录下的讲座和大家一起探讨的问题放在这里。",
-    "hero.founder":"2026 年创办 · 学生独立运营 · 杭外剑桥高中 · 十至十二年级",
-    "finder.lab":"我想找","finder.ph":"选择板块",
-    "finder.o0":"练习题","finder.o1":"视频讲解",
-    "finder.o2":"讲义与板书","finder.o4":"项目与更新记录",
-    "finder.o5":"提问",
-    "wb.tag":"练习","wb.q1":"9709 · 三道积分，一个思路",
-    "wb.q2":"BMO1 2026 · 那个差就是答案",
     "qw.eb":"练习","qw.h":"试试这两道题",
     "qw.sub":"先自己尝试，再逐条展开提示或查看完整解答。",
     "tr.eb":"学习","tr.h":"按课程浏览",
@@ -1076,7 +877,7 @@ const I18N = {
     "idx.3d":"从生成函数的 STEP 课件入手。",
     "idx.4t":"竞赛与奥赛","idx.4s":"AMC · AIME · BMO",
     "idx.4d":"各种竞赛常见思路与构造讲解，包含了许多过往有名竞赛真题。",
-    "lec.eb":"视频讲解","lec.h":"讲座回放",
+    "lec.eb":"学习 · 视频","lec.h":"讲座回放",
     "lec.sub":"在 B 站或 YouTube 上观看。",
     "ho.eb":"讲义与板书","ho.h":"查找讲义",
     "ho.sub":"可用中文或英文搜索讲义和视频。需要纸质版的同学可在课堂上联系我。",
@@ -1085,17 +886,11 @@ const I18N = {
     "vw.pdfblocked_s":"你现在看到的页面由一个预览服务转发，它只放行图片和网页，PDF 请求会被回成「not found」。同一个文件在正式网站上能正常打开。可以点下面的链接直接看这份 PDF。",
     "vw.pdfopen":"直接打开这份 PDF",
     "vw.pdfblocked_h":"<b>PDF</b><span>仅在这个预览里被拦</span><span>Esc 关闭</span>",
-    "lg.eb":"Maths Commons · 始于 2026 年 9 月","lg.h":"项目成果",
-    "lg.sub":"以下数字只统计已发布的资料。目前没有经核实的学习人数、出席人数或学习成效数据。",
-    "lg.note":"统计来自本站资源目录。日志只记录项目更新。",
-    "wy.eb":"初衷","wy.h":'为什么<span class="thin">创办 Maths Commons？</span>',
-    "wy.lead":"数学不只是公式和解题技巧的集合，它更关乎思考、提问，以及在面对一道陌生问题时找到属于自己的思路。",
-    "wy.k":"前提","wy.pull":"理解，应该先于记忆。",
+    "lg.eb":"Maths Commons · 始于 2026 年 9 月","lg.h":"项目记录",
     "wy.body":'<p>Maths Commons 的创立，就是希望让这个过程更容易被接触和分享：整理数学的想法，讨论有意思的问题，把学习资源开放给每一个想再往前走一点的人。</p><p>这里目前主要围绕 Cambridge A-Level 的 Mathematics 和 Further Mathematics，有课程视频、讲义，也有不同方向的讨论。</p><p>不过比起讲什么，我们同样在意怎么讲。与其先给一个方法、再演示它用在哪，不如从一道题开始。先想，先试几种走法，看看现有的理解能带你走多远。等到确实需要一件新工具的时候，再把它拿出来。</p><p>我们想带来的不只是下一道题的解法，而是面对陌生问题时认出熟悉想法的能力，一点点长出来的数学直觉，和一个更独立的思考者。</p>',
-    "wy.close":"Maths Commons 还在不断扩大，新的课程、新的想法、新的资源会一直往里加，也希望能陪更多人发现数学里值得走进去的地方。",
     "ak.t1":"9709 · 普通数学","ak.t2":"9231 · 进阶数学",
     "ak.t3":"入学考试","ak.t4":"竞赛与奥赛","ak.t5":"其他",
-    "fo.eb":"提问板",
+    "fo.eb":"讨论",
     "fo.h":"提问板",
     "fo.sub":"问题和回复均公开。请只讨论数学，不要填写姓名、联系方式或其他身份信息。",
     "fo.new":"提问或反馈",
@@ -1163,6 +958,7 @@ document.addEventListener('click', e => {
 /* ================= i18n ================= */
 function setLang(l){
   LANG = l;
+  $('.descend').setAttribute('aria-label',l === 'zh' ? '浏览课程' : 'Browse courses');
   const d = I18N[l];
   document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
   document.title = l === 'zh' ? 'Maths Commons — 剑桥国际高中数学共同体'
@@ -1255,6 +1051,12 @@ function hLabel(h){
   return t ? h.id + ' · ' + t : h.id;
 }
 function renderHandouts(){
+  const subjects = new Map();
+  for (const item of HANDOUTS) {
+    const key = resourceKey(item);
+    if (!subjects.has(key)) subjects.set(key, new Set());
+    subjects.get(key).add(pickShort(TRACKS[item.track]));
+  }
   $('#hgrid').innerHTML = HANDOUTS.map((h,i) => {
     const kind = handSource(h);
     const open = !!kind;
@@ -1263,9 +1065,6 @@ function renderHandouts(){
     if (thumb) cover = `<img src="${thumb}" alt="" draggable="false" loading="lazy"${h.fit==='c'?' class="fit-c"':''}>`;
     else if (kind === 'pdf')
       cover = `<div class="pdficon"><b>PDF</b><small>${LANG==='zh'?'点击查看':'Tap to open'}</small></div>`;
-    const pill = kind === 'pages'
-      ? `<span class="pgpill">${h.pages.length} ${LANG==='zh'?'页':'pp'}</span>`
-      : (kind === 'pdf' ? '<span class="pgpill">PDF</span>' : '');
     const sol = h.sol ? `<span class="solbadge">${LANG==='zh'?'解答':'SOL'}</span>` : '';
     const label = open
       ? (LANG==='zh' ? '点击放大' : 'Click to open')
@@ -1276,15 +1075,13 @@ function renderHandouts(){
       <div class="hpage" data-soon="${label}" oncontextmenu="return false" ondragstart="return false">
         ${cover}
         <div class="wm"><span>MATHS COMMONS · VIEW ONLY · ${h.id}</span></div>
-        ${pill}
         ${sol}
         <div class="lock"><span>${label}</span></div>
       </div>
       <div class="hbody">
         <p class="t">${hLabel(h)}</p>
-        <div class="m"><span>${pickShort(TRACKS[h.track])}</span><span>${h.pg}</span>
-          <span>${LANG==='zh'?'不可下载':'No download'}</span></div>
-        <div class="nodl">🔒 ${LANG==='zh'?'禁止下载 / 打印':'Download &amp; print disabled'}</div>
+        <div class="m"><span>${[...subjects.get(resourceKey(h))].join(' · ')}</span><span>${h.pg}</span>
+        </div>
       </div>
     </article>`;
   }).join('');
@@ -1347,11 +1144,10 @@ function observeAll(){
 
 const hero = $('#heroVideo');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let inView = true, userPaused = false;
+let inView = true;
 function syncVideo(){
   const restricted = motion.matches || navigator.connection?.saveData;
-  $('#motionToggle').hidden = !!restricted;
-  if (!inView || document.hidden || restricted || userPaused){
+  if (!inView || document.hidden || restricted){
     hero.pause();
     return;
   }
@@ -1363,30 +1159,15 @@ motion.addEventListener('change',syncVideo);
 document.addEventListener('visibilitychange',syncVideo);
 new IntersectionObserver(([entry])=>{ inView=entry.isIntersecting; syncVideo(); }).observe(hero);
 
-/* ================= scroll: progress + parallax ================= */
-(function scrollFx(){
-  const prog = $('#prog'), bar = $('#topbar'), vid = $('#heroVideo');
-  let targetY = window.scrollY, curY = window.scrollY, raf = null;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function frame(){
-    curY += (targetY - curY) * 0.14;
-    if (vid && !reduce){
-      const v = Math.min(curY, innerHeight);
-      vid.style.transform = `scale(${1.06 + v/innerHeight*0.07}) translateY(${v*0.16}px)`;
-    }
-    if (Math.abs(targetY - curY) > 0.4) raf = requestAnimationFrame(frame);
-    else raf = null;
-  }
-  addEventListener('scroll', () => {
-    targetY = window.scrollY;
-    const h = document.documentElement.scrollHeight - innerHeight;
-    prog.style.width = (h > 0 ? (targetY / h) * 100 : 0) + '%';
-    bar.classList.toggle('solid', targetY > innerHeight * 0.55);
-    if (!raf) raf = requestAnimationFrame(frame);
-  }, {passive:true});
-  frame();
-})();
+// Keep the film stationary inside the banner while the page scrolls.
+function syncHeader(){
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $('#prog').style.width = (h > 0 ? window.scrollY / h * 100 : 0) + '%';
+  $('#topbar').classList.toggle('solid', hero.getBoundingClientRect().bottom <= $("#topbar").offsetHeight + 24);
+}
+addEventListener('scroll', syncHeader, {passive:true});
+addEventListener('resize', syncHeader);
+syncHeader();
 
 /* ================= handout viewer ================= */
 const VW = { open:false, i:-1, page:0, s:1, tx:0, ty:0, drag:null, pct:100, dead:{} };

@@ -1,3 +1,4 @@
+const INITIAL_HANDOUTS = 8;
 // Count unordered representations by adding one denomination at a time.
 function coinCount(n) {
   const counts = Array(n + 1).fill(0);
@@ -50,17 +51,24 @@ function refreshLibrary() {
   search.setAttribute('aria-label',search.placeholder);
   const terms = search.value.toLowerCase().trim().split(/\s+/);
   const more = $('#moreNotes');
+  const total = new Set(HANDOUTS.map(resourceKey)).size;
   const expanded = more.getAttribute('aria-expanded') === 'true';
-  more.hidden = !!search.value.trim() || hFilter !== 'all' || HANDOUTS.length <= 6;
+  more.hidden = !!search.value.trim() || hFilter !== 'all' || total <= INITIAL_HANDOUTS;
   more.textContent = expanded ? (zh ? '收起讲义' : 'Show fewer notes') :
-    (zh ? '查看全部 ' + HANDOUTS.length + ' 条讲义' : 'View all ' + HANDOUTS.length + ' handout listings');
+    (zh ? '查看全部 ' + total + ' 条讲义' : 'View all ' + total + ' handout listings');
   for (const [data,grid,filter,key] of [[HANDOUTS,'hgrid',hFilter,'hfilters'],[VIDEOS,'vgrid',activeFilter,'filters']]) {
     let count = 0;
+    const seen = new Set();
     const cards = document.getElementById(grid).children;
     data.forEach((item,i) => {
       const text = [item.id,item.en,item.zh,item.label,item.den,item.dzh,TRACKS[item.track].en,TRACKS[item.track].zh].join(' ').toLowerCase();
-      const match = (filter === 'all' || filter === item.track) && terms.every(t=>text.includes(t));
-      const folded = grid === 'hgrid' && !more.hidden && !expanded && i >= 6;
+      let match = (filter === 'all' || filter === item.track) && terms.every(t=>text.includes(t));
+      if (grid === 'hgrid' && match) {
+        const key = resourceKey(item);
+        match = !seen.has(key);
+        seen.add(key);
+      }
+      const folded = grid === 'hgrid' && !more.hidden && !expanded && count >= INITIAL_HANDOUTS;
       cards[i].classList.toggle('hide', !match || folded);
       if (match) count++;
     });
@@ -104,7 +112,7 @@ function initExplore() {
     this.setAttribute('aria-expanded', !collapse);
     refreshLibrary();
     if (collapse) goTo('#handouts');
-    else $('#hgrid').children[6].focus();
+    else $$('#hgrid .handout:not(.hide)')[INITIAL_HANDOUTS]?.focus();
   };
   $('#lookup').oninput = refreshLibrary;
   $('#resetSearch').onclick = () => {
