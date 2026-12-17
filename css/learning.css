@@ -48,7 +48,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:760px){
  .fo-stream .fo-card{width:100%}
 }
-@media(prefers-reduced-motion:reduce){.stat .v,.stat .k,.stat .ksplit{transform:none;opacity:1;clip-path:none}}
+@media(prefers-reduced-motion:reduce){.stat .v,.stat .k{transform:none;opacity:1;clip-path:none}}
 @media print{
  .reading header,.reading .actions,.reading nav,.viewer,.fo-modal,#ask,.topbar,.hero,.stats{display:none!important}
  .reading main{margin:0;padding:0}
