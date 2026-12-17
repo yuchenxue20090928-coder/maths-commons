@@ -71,7 +71,7 @@ function initLearning(){
     button.dataset.hint = next + 1;
     if (next + 1 === hints.length) {
       button.hidden = true;
-      group.nextElementSibling.querySelector('summary').focus({preventScroll:true});
+      group.closest('.qcard').querySelector('summary').focus({preventScroll:true});
     } else button.textContent = LANG === 'zh' ? '下一条提示' : 'Next hint';
   });
   document.addEventListener('keydown',event=>{

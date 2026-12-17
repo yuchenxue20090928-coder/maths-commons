@@ -11,6 +11,6 @@ Static bilingual site for GitHub Pages. Serve this directory with a static serve
 
 ## Privacy and checks
 
-js/community.js retrieves public discussion fields only on request. Client screening is limited. Review existing public posts and enforce moderation, column permissions and write policies in Supabase independently. Do not put privileged keys in this repository.
+js/community.js retrieves public discussion fields as weekly problems or the board approach the viewport. Client screening is limited. Review existing public posts and enforce moderation, column permissions and write policies in Supabase independently. Do not put privileged keys in this repository.
 
 Before publication check English and Chinese navigation, both motion settings, the two hint sequences, worksheet printing and saving, handout navigation and counts. Use mock responses for board write tests.

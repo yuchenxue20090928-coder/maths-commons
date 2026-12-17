@@ -367,7 +367,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 .askbtn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;
   background:var(--royal);color:var(--gold);font:inherit;font-size:11.6px;letter-spacing:.16em;
   text-transform:uppercase;padding:14px 26px;border-radius:2px;transition:.4s var(--ease)}
-.askbtn:hover{background:var(--royal-3);transform:translateY(-2px);
+.askbtn:hover{background:var(--royal-3);
   box-shadow:0 18px 34px -20px rgba(32,3,68,.75)}
 .askbtn:active{transform:none}
 .askbtn.ghost{background:transparent;color:var(--royal);border:1px solid var(--line);margin-left:10px}
@@ -383,28 +383,25 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 .fo-note[hidden]{display:none}
 
 /* the stream */
-.fo-stream{position:relative;margin:30px 0 0;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.fo-row{overflow:hidden;padding:9px 0}
-.fo-track{display:flex;gap:14px;width:max-content;
-  animation:foL 78s linear infinite;will-change:transform}
-.fo-row[data-dir="r"] .fo-track{animation-name:foR;animation-duration:92s}
-.fo-stream:hover .fo-track{animation-play-state:paused}
-@keyframes foL{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@keyframes foR{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
-@media(prefers-reduced-motion:reduce){.fo-track{animation:none!important}}
-/* few questions: no drifting, just a centred row — otherwise the same card
-   repeats six times to fill the loop and looks like spam */
-.fo-stream.is-static{-webkit-mask-image:none;mask-image:none}
-.fo-stream.is-static .fo-row{overflow:visible;display:flex;justify-content:center}
-.fo-stream.is-static .fo-track{width:auto;flex-wrap:wrap;justify-content:center;
-  animation:none!important;will-change:auto}
+.fo-stream{position:relative;overflow:clip;overflow-clip-margin:7px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin:30px auto}
+.fo-stream .fo-card{width:100%;border-radius:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:22px}
+.fo-stream .fo-card .q{font-size:16px;-webkit-line-clamp:6;white-space:pre-line}
+.fo-stream .fo-card .f{width:100%;font-size:11px;letter-spacing:.04em}
+@media(prefers-reduced-motion:no-preference){
+  .fo-stream.bloom .fo-card{animation:unfold .72s var(--ease) var(--delay) backwards}
+  @keyframes unfold{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.78) rotate(var(--tilt))}}
+}
+.week-label{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--gold);margin:18px 0}
+#weekChoice,.share-work,.peer-work button{font:inherit;color:var(--gold);background:transparent;cursor:pointer}
+#weekChoice{padding:8px;border:1px solid #ffffff55;border-radius:5px}
+#weekChoice option{background:var(--royal)}
+.share-work,.peer-work button{border:0;border-bottom:1px solid currentColor;padding:6px 0;margin:10px 12px 10px 0;font-size:15px}
+.peer-work button{color:#fff}
 
 .fo-card{flex:0 0 auto;width:272px;background:#fff;border:1px solid var(--line);border-radius:2px;
   padding:15px 17px 13px;cursor:pointer;transition:.38s var(--ease);text-align:left;
   font:inherit;color:inherit;display:block}
-.fo-card:hover{transform:translateY(-3px);border-color:var(--gold-3);
+.fo-card:hover{border-color:var(--gold-3);
   box-shadow:0 20px 40px -26px rgba(32,3,68,.5)}
 .fo-card:focus-visible{outline:2px solid var(--gold-3);outline-offset:3px}
 .fo-card .q{font-size:13.2px;line-height:1.66;color:var(--text);
@@ -534,8 +531,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 
 <!-- Study montage · 22.2 s · 1920×1080 · silent -->
 <header class="hero" id="top">
-  <video class="hero-video" id="heroVideo" muted playsinline loop preload="none" aria-hidden="true"
-         data-src="assets/hero-study.mp4" poster="assets/hero-study.jpg"></video>
+  <video class="hero-video" id="heroVideo" muted playsinline loop preload="auto" aria-hidden="true"
+         src="assets/hero-study.mp4" poster="assets/hero-study.jpg"></video>
   <div class="hero-veil"></div>
   <div class="hero-inner">
     <h1 class="hero-title" data-i18n-html="hero.title">Mathematics,<br><mark>worked out together</mark></h1>
@@ -610,6 +607,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
     <div class="eyebrow rv" data-i18n="qw.eb">Practice</div>
     <h2 class="display rv" data-i18n-html="qw.h">Practice problems</h2>
     <p class="subline rv" data-i18n="qw.sub"></p>
+    <label class="week-label"><span data-en="Week starting" data-zh="每周起始日"></span> <select id="weekChoice"></select></label>
     <div class="qgrid" id="qgrid"></div>
   </div>
 </section>
@@ -675,13 +673,10 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
     <h2 class="display rv" data-i18n-html="fo.h"></h2>
     <p class="subline rv" data-i18n="fo.sub"></p>
 
-    <button id="loadBoard" class="chip" type="button" data-en="Load public discussions" data-zh="加载公开讨论"></button>
+    <button id="loadBoard" hidden class="chip" type="button" data-en="Retry discussions" data-zh="重新加载讨论"></button>
     <div class="fo-note" id="foNote" hidden></div>
 
-    <div class="fo-stream rv" id="foStream">
-      <div class="fo-row" data-dir="l"><div class="fo-track" id="foRowA"></div></div>
-      <div class="fo-row" data-dir="r"><div class="fo-track" id="foRowB"></div></div>
-    </div>
+    <div class="fo-stream" id="foStream"></div>
     <div id="foEmpty"></div>
 
     <div class="fo-bar rv">
@@ -789,6 +784,7 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 </div>
 
 <script src="data/resources.js"></script>
+<script src="js/weekly.js"></script>
 <script src="js/explore.js"></script>
 <script src="data/views.js"></script>
 <script src="js/impact.js"></script>
@@ -798,12 +794,12 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 /* ================= i18n ================= */
 const I18N = {
   en: {
-    "nav.weekly":"Problems","nav.lectures":"Lectures","nav.handouts":"Handouts",
+    "nav.weekly":"Weekly problems","nav.lectures":"Lectures","nav.handouts":"Handouts",
     "nav.ask":"Board","nav.impact":"Journal",
     "brandSub":"Cambridge A-Level Centre · est. 2026",
     "hero.title":"Mathematics,<br><mark>worked out together</mark>",
-    "qw.eb":"Learn · Practice","qw.h":"Two problems to try",
-    "qw.sub":"Try each problem first. Reveal one hint at a time or check the complete solution.",
+    "qw.eb":"Learn · Practice","qw.h":"Two problems a week",
+    "qw.sub":"A new pair every Monday. Try a proof, then share your approach.",
     "tr.eb":"Learn","tr.h":"Browse by course",
     "tr.sub":"Choose a course to filter notes and recordings together.",
     "track.adm":"Admission tests","track.comp":"Competitions &amp; olympiads",
@@ -860,12 +856,12 @@ const I18N = {
     "ans.open":"Full solution"
   },
   zh: {
-    "nav.weekly":"习题","nav.lectures":"视频","nav.handouts":"讲义",
+    "nav.weekly":"每周两题","nav.lectures":"视频","nav.handouts":"讲义",
     "nav.ask":"提问板","nav.impact":"项目记录",
     "brandSub":"剑桥国际高中 · 始于 2026",
     "hero.title":"一起把数学<br><mark>想明白</mark>",
-    "qw.eb":"练习","qw.h":"试试这两道题",
-    "qw.sub":"先自己尝试，再逐条展开提示或查看完整解答。",
+    "qw.eb":"练习","qw.h":"每周两题",
+    "qw.sub":"每周一更新。先独立思考，再和同学分享你的解法。",
     "tr.eb":"学习","tr.h":"按课程浏览",
     "tr.sub":"选择课程，同时筛选讲义和视频。",
     "track.adm":"入学考试","track.comp":"竞赛与奥赛",
@@ -1097,7 +1093,11 @@ function renderHandouts(){
 }
 
 function renderQotw(){
-  $('#qgrid').innerHTML = QOTW.map((q,i) => `
+  const last = currentWeek();
+  $('#weekChoice').innerHTML = Array.from({length:last+1},(_,i)=>
+    `<option value="${last-i}">${weekDate(last-i)}${i?'':LANG==='zh'?' · 本周':' · This week'}</option>`).join('');
+  $('#weekChoice').value = selectedWeek;
+  $('#qgrid').innerHTML = practicePair(selectedWeek).map((q,i) => `
     <div class="qcard">
       <div class="n">0${i+1}</div>
       <span class="qtag">${pick(q.tag)}</span>
@@ -1108,12 +1108,21 @@ function renderQotw(){
         <ol aria-live="polite" id="hints-${i}">${q.hints.map(h=>`<li hidden>${pick(h)}</li>`).join('')}</ol>
         <button type="button" data-hint="0" aria-controls="hints-${i}">${LANG==='zh'?'查看提示':'Reveal a hint'}</button>
       </div>` : ''}
+      <button type="button" class="share-work" data-problem="${i+1}">${LANG==='zh'?'发布我的解法':'Post my solution'} ↗</button>
+      <div class="peer-work" data-key="[MC ${weekDate(selectedWeek)} Q${i+1}]"></div>
       <details class="ans">
         <summary>${I18N[LANG]['ans.open']}</summary>
         <div class="inner">${LANG==='zh'?q.aZh:q.aEn}</div>
       </details>
     </div>`).join('');
 }
+
+$('#weekChoice').addEventListener('change',e=>{
+  selectedWeek = Number(e.target.value);
+  renderQotw();
+  renderPeerWork();
+  if (window.renderMathInElement) renderMathInElement($('#qgrid'),{throwOnError:false,trust:false});
+});
 
 function renderLog(){
   const box = $('#log'); if (!box) return;
@@ -1146,15 +1155,16 @@ const hero = $('#heroVideo');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let inView = true;
 function syncVideo(){
-  const restricted = motion.matches || navigator.connection?.saveData;
+  const restricted = motion.matches;
   if (!inView || document.hidden || restricted){
     hero.pause();
     return;
   }
-  if (!hero.hasAttribute('src')) hero.src = hero.dataset.src;
+  if (!hero.paused) return;
   hero.play().catch(()=>{});
 }
 hero.addEventListener('error',()=>hero.closest('.hero').classList.add('novid'));
+syncVideo();
 motion.addEventListener('change',syncVideo);
 document.addEventListener('visibilitychange',syncVideo);
 new IntersectionObserver(([entry])=>{ inView=entry.isIntersecting; syncVideo(); }).observe(hero);

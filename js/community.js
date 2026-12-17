@@ -6,6 +6,7 @@ const FO_LIVE = !!(FO_CFG.url && FO_CFG.key);
 const FO_LS = 'mc_board_v1';
 const FO_MINE = 'mc_board_mine';
 // Display owner badges only after server-side verification is available.
+let boardReady = false;
 let FO_POSTS = [];
 let FO_OPEN = null;
 let FO_BUSY = false;
@@ -113,26 +114,43 @@ function foCard(p){
        + `</button>`;
 }
 
+function renderPeerWork(){
+  for (const list of document.querySelectorAll('.peer-work')){
+    const answers = foQ().filter(p=>p.body?.startsWith(list.dataset.key+'\n'));
+    list.innerHTML = answers.map((p,i)=>`<button type="button" data-q="${foEsc(p.id)}">${LANG==='zh'?'同学解法':'Peer solution'} ${i+1} · ${foR(p.id).length} ${LANG==='zh'?'条回复':'replies'}</button>`).join('');
+  }
+}
+
 function foRenderStream(){
-  const A = $('#foRowA'), B = $('#foRowB'), empty = $('#foEmpty'), stream = $('#foStream');
-  if (!A || !B || !stream) return;
+  renderPeerWork();
+  const empty = $('#foEmpty'), stream = $('#foStream');
   const L = I18N[LANG];
   const qs = foQ();
-
-  if (!qs.length){
-    stream.style.display = 'none';
-    if (!$('#loadBoard').hidden){ empty.innerHTML=''; return; }
-    empty.innerHTML = `<div class="fo-empty"><b>${L['fo.empty_t']}</b><span>${L['fo.empty_s']}</span></div>`;
-    $('#foCount').textContent = '';
-    return;
+  stream.innerHTML = qs.map(foCard).join('');
+  stream.hidden = !qs.length;
+  empty.innerHTML = !qs.length && boardReady && !FO_ERR
+    ? `<div class="fo-empty"><b>${L['fo.empty_t']}</b><span>${L['fo.empty_s']}</span></div>` : '';
+  $('#foCount').textContent = qs.length ? qs.length + (LANG==='zh'?' 条讨论':' discussions') : '';
+  if (qs.length && !stream.classList.contains('bloom')){
+    const reveal = new IntersectionObserver(([entry],observer)=>{
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const cards = [...stream.children];
+      const offsets = cards.map(card=>[
+        stream.clientWidth/2 - card.offsetLeft - card.offsetWidth/2,
+        Math.min(stream.clientHeight,460)/2 - card.offsetTop - card.offsetHeight/2
+      ]);
+      cards.forEach((card,i)=>{
+        const [x,y] = offsets[i];
+        card.style.setProperty('--dx',Math.max(-145,Math.min(145,x))+'px');
+        card.style.setProperty('--dy',Math.max(-90,Math.min(90,y))+25+'px');
+        card.style.setProperty('--tilt', (x>0?5:-5)+'deg');
+        card.style.setProperty('--delay',Math.min(400,Math.hypot(x,y)*.6)+'ms');
+      });
+      stream.classList.add('bloom');
+    });
+    reveal.observe(stream);
   }
-  stream.style.display = '';
-  empty.innerHTML = '';
-
-  stream.classList.add('is-static');
-  A.innerHTML = qs.map(foCard).join('');
-  B.parentElement.hidden = true;
-  $('#foCount').textContent = qs.length + (LANG === 'zh' ? ' 个问题在板上' : (qs.length === 1 ? ' question on the board' : ' questions on the board'));
 }
 
 function foBanner(){
@@ -222,7 +240,7 @@ function foOpenThread(id){
   });
 }
 
-function foOpenCompose(){
+function foOpenCompose(problem){
   const L = I18N[LANG];
   FO_OPEN = null;
   $('#foPane').innerHTML = `
@@ -254,6 +272,18 @@ function foOpenCompose(){
     </form>`;
   foShow();
   const form = $('#foNewForm');
+  const key = problem ? `[MC ${weekDate(selectedWeek)} Q${problem}]\n` : '';
+  if (problem){
+    const zh = LANG==='zh';
+    $('#foPane .fo-kicker span').textContent = weekDate(selectedWeek)+' · '+pick(practicePair(selectedWeek)[problem-1]);
+    form.querySelector('label').textContent = zh?'我的解法':'My solution';
+    $('#foQB').placeholder = zh?'写下你的推理过程…':'Explain your reasoning…';
+    form.querySelector('.hint').textContent = zh?'解答将公开在本题下方和论坛中。':'Your solution will appear under this problem and on the public board.';
+    form.querySelector('button').textContent = zh?'发布解法':'Post solution';
+    $('#foTB').closest('.field').hidden = true;
+    $('#foTS').value = selectedWeek ? 'other' : problem===1?'m9709':'comp';
+    $('#foTS').closest('.f2').hidden = true;
+  }
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const msg = $('#foMsg');
@@ -270,7 +300,7 @@ function foOpenCompose(){
     if (btn) btn.disabled = true;
     try {
       const rec = await foInsert({
-        body, tried: ($('#foTB').value || '').trim() || null,
+        body:key+body, tried: ($('#foTB').value || '').trim() || null,
         track: $('#foTS').value,
         is_owner: false
       });
@@ -290,11 +320,14 @@ function foOpenCompose(){
   if (!modal) return;
 
   document.addEventListener('click', e => {
-    const card = e.target.closest && e.target.closest('.fo-card');
+    const card = e.target.closest && e.target.closest('.fo-card,.peer-work button');
     if (card && card.dataset.q) { foOpenThread(card.dataset.q); }
   });
   const nb = $('#foNew');
-  if (nb) nb.addEventListener('click', foOpenCompose);
+  if (nb) nb.addEventListener('click', ()=>foOpenCompose());
+  $('#qgrid').addEventListener('click',e=>{
+    if (e.target.dataset.problem) foOpenCompose(Number(e.target.dataset.problem));
+  });
   const xb = $('#foClose');
   if (xb) xb.addEventListener('click', foHide);
   modal.addEventListener('click', e => { if (e.target === modal) foHide(); });
@@ -302,12 +335,20 @@ function foOpenCompose(){
 
   foBanner();
   foRenderStream();
-  $('#loadBoard').addEventListener('click', async ()=>{
-    $('#loadBoard').disabled = true;
-    await foLoad().then(() => { FO_ERR = ''; foBanner(); foRenderStream(); })
-    .catch(err => { FO_ERR = String(err && err.message || 'net'); foBanner(); foRenderStream(); });
-    $('#loadBoard').disabled = false;
-    $('#loadBoard').hidden = !FO_ERR;
+  const retry = $('#loadBoard');
+  async function refreshBoard(){
+    retry.hidden = true;
+    try { await foLoad(); FO_ERR = ''; boardReady = true; }
+    catch(err){ FO_ERR = String(err.message || 'net'); retry.hidden = false; }
+    foBanner();
     foRenderStream();
-  });
+  }
+  retry.addEventListener('click',refreshBoard);
+  const near = new IntersectionObserver(entries=>{
+    if (!entries.some(entry=>entry.isIntersecting)) return;
+    near.disconnect();
+    refreshBoard();
+  },{rootMargin:'300px'});
+  near.observe($('#weekly'));
+  near.observe($('#ask'));
 })();

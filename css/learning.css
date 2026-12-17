@@ -22,9 +22,7 @@
 #explore h3.display{font-size:clamp(23px,2.6vw,34px)}
 .katex-display{max-width:100%;padding-block:8px}
 .privacy{font-size:14px;color:#51475b;margin-block:12px}
-.fo-card,.fo-track{max-width:100%}
-.fo-stream.is-static{max-height:26rem;overflow:auto}
-.fo-stream.is-static .fo-track{width:100%;justify-content:flex-start}
+.fo-card{max-width:100%}
 .fo-qtext,.fo-rep,.fo-tried,.fo-card{overflow-wrap:anywhere}
 .eyebrow,.idx-row .no,.idx-row .dd,.field label{font-size:12px}
 #tracks .eyebrow,#explore .eyebrow,#community .eyebrow,#handouts .eyebrow,#lectures .eyebrow,#faq .eyebrow,#ask .eyebrow{color:#80590c}
