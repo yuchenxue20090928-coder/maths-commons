@@ -58,11 +58,36 @@ async function foFetch(path, opts){
   return r;
 }
 
+// Only retrieve names explicitly submitted for public display.
+const publicPrefix = 'MC-public:';
+function authorField(){
+  const zh = LANG === 'zh';
+  return `<div class="field">
+    <label for="foName">${zh?'公开署名（姓名或昵称）':'Public name or nickname'}</label>
+    <input id="foName" type="text" required maxlength="32" autocomplete="off"
+      aria-describedby="foNameHint" placeholder="${zh?'建议使用昵称':'A nickname is recommended'}">
+    <div class="hint" id="foNameHint">${zh?'所有访客都能看到你的署名。':'Everyone can see this name.'}</div>
+  </div>`;
+}
+function validAuthor(name){
+  return name && name.length <= 32 && /[\p{L}\p{N}]/u.test(name) &&
+    !contactPattern.test(name) && !/[@<>\p{C}]/u.test(name);
+}
+function authorLabel(row){
+  const name = row.name?.startsWith(publicPrefix) ? row.name.slice(publicPrefix.length).trim() : '';
+  return validAuthor(name) ? `<span class="fo-author" dir="auto">${foEsc(name)}</span>` : '';
+}
+
 async function foLoad(){
   if (!FO_LIVE){ FO_POSTS = foLocalAll(); return; }
   const r = await foFetch('/rest/v1/forum_posts?select=id,body,tried,track,parent_id,created_at&order=created_at.asc');
   if (!r.ok) throw new Error('load ' + r.status + ' ' + await r.text());
   const rows = await r.json();
+  // Keep discussions readable if the server restricts access to the name column.
+  const names = await foFetch('/rest/v1/forum_posts?select=id,name&name=like.MC-public:*')
+    .then(res=>res.ok ? res.json() : []).catch(()=>[]);
+  const byId = new Map(names.map(row=>[row.id,row.name]));
+  for (const row of rows) row.name = byId.get(row.id);
   const seen = new Set(rows.map(row=>row.id));
   FO_POSTS = rows.concat(FO_POSTS.filter(post=>!seen.has(post.id)));
 }
@@ -191,17 +216,18 @@ function foOpenThread(id){
   const mine = foMine().includes(String(id));
   const pane = $('#foPane');
   pane.innerHTML = `
-    <div class="fo-kicker"><span>${foEsc(foTrackName(q.track))}</span>${mine ? `<span>· ${L['fo.yours']}</span>` : ''}</div>
+    <div class="fo-kicker"><span>${foEsc(foTrackName(q.track))}</span>${authorLabel(q)}${mine ? `<span>· ${L['fo.yours']}</span>` : ''}</div>
     <p class="fo-qtext">${publicText(q.body)}</p>
     ${q.tried ? `<div class="fo-tried"><b>${L['fo.tried']}</b>${publicText(q.tried)}</div>` : ''}
     <div class="fo-reps">
       ${reps.length ? reps.map(r => `
         <div class="fo-rep">
-          <div class="who"><span>${foEsc(L['fo.anon'])}</span><span>${foWhen(r.created_at)}</span></div>
+          <div class="who">${authorLabel(r)}<span>${foWhen(r.created_at)}</span></div>
           <div class="bd">${publicText(r.body)}</div>
         </div>`).join('') : `<div class="fo-norep">${L['fo.norep']}</div>`}
     </div>
     <form class="fo-cform" id="foReplyForm">
+      ${authorField()}
       <div class="field">
         <label for="foRB">${L['fo.reply_l']}</label>
         <textarea id="foRB" placeholder="${foEsc(L['fo.reply_ph'])}"></textarea>
@@ -220,13 +246,20 @@ function foOpenThread(id){
       msg.textContent = LANG==='zh'?'请先移除联系方式。':'Remove contact details before posting.';
       return;
     }
+    const author = form.querySelector('#foName');
+    const name = author.value.trim();
+    if (!validAuthor(name)){
+      msg.textContent = LANG==='zh'?'请填写不含联系方式的姓名或昵称。':'Enter a name or nickname without contact details.';
+      author.focus();
+      return;
+    }
     if (FO_BUSY) return;
     msg.textContent = '';
     FO_BUSY = true;
     const btn = form.querySelector('button[type="submit"]');
     if (btn) btn.disabled = true;
     try {
-      const rec = await foInsert({ parent_id: q.id, body,
+      const rec = await foInsert({ name:publicPrefix+name, parent_id: q.id, body,
         is_owner: false });
       FO_POSTS.push(rec);
       foRenderStream();
@@ -246,6 +279,7 @@ function foOpenCompose(problem){
   $('#foPane').innerHTML = `
     <div class="fo-kicker"><span>${L['fo.compose_k']}</span></div>
     <form id="foNewForm">
+      ${authorField()}
       <div class="field">
         <label for="foQB">${L['fo.q_l']}</label>
         <textarea id="foQB" placeholder="${foEsc(L['fo.q_ph'])}"></textarea>
@@ -276,7 +310,7 @@ function foOpenCompose(problem){
   if (problem){
     const zh = LANG==='zh';
     $('#foPane .fo-kicker span').textContent = weekDate(selectedWeek)+' · '+pick(practicePair(selectedWeek)[problem-1]);
-    form.querySelector('label').textContent = zh?'我的解法':'My solution';
+    form.querySelector('label[for=foQB]').textContent = zh?'我的解法':'My solution';
     $('#foQB').placeholder = zh?'写下你的推理过程…':'Explain your reasoning…';
     form.querySelector('.hint').textContent = zh?'解答将公开在本题下方和论坛中。':'Your solution will appear under this problem and on the public board.';
     form.querySelector('button').textContent = zh?'发布解法':'Post solution';
@@ -293,6 +327,13 @@ function foOpenCompose(problem){
       msg.textContent = LANG==='zh'?'请先移除联系方式。':'Remove contact details before posting.';
       return;
     }
+    const author = form.querySelector('#foName');
+    const name = author.value.trim();
+    if (!validAuthor(name)){
+      msg.textContent = LANG==='zh'?'请填写不含联系方式的姓名或昵称。':'Enter a name or nickname without contact details.';
+      author.focus();
+      return;
+    }
     if (FO_BUSY) return;
     msg.textContent = '';
     FO_BUSY = true;
@@ -300,7 +341,7 @@ function foOpenCompose(problem){
     if (btn) btn.disabled = true;
     try {
       const rec = await foInsert({
-        body:key+body, tried: ($('#foTB').value || '').trim() || null,
+        name:publicPrefix+name, body:key+body, tried: ($('#foTB').value || '').trim() || null,
         track: $('#foTS').value,
         is_owner: false
       });

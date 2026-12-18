@@ -451,6 +451,8 @@ footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,238,
 .fo-rep:last-child{border-bottom:0;margin-bottom:0;padding-bottom:4px}
 .fo-rep .who{font-size:9.8px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-3);
   margin-bottom:7px;display:flex;gap:10px;align-items:baseline}
+.fo-author{font-size:13px;letter-spacing:.03em;text-transform:none;color:#715111;overflow-wrap:anywhere;min-width:0}
+.fo-rep .who,.fo-kicker{flex-wrap:wrap}
 .fo-rep .who .own{color:var(--royal);font-weight:600}
 .fo-rep .bd{font-size:13.4px;line-height:1.82;color:var(--text);white-space:pre-wrap;word-break:break-word}
 .fo-norep{font-size:12.6px;color:var(--muted);padding:6px 0 18px;line-height:1.7}
@@ -822,12 +824,12 @@ const I18N = {
     "ak.t3":"Admission tests","ak.t4":"Competitions &amp; olympiads","ak.t5":"Something else",
     "fo.eb":"Discussion",
     "fo.h":"Question board",
-    "fo.sub":"Posts and replies are public. Share the mathematics only. Leave out names, contact details and identifying information.",
+    "fo.sub":"Posts and display names are public. Use a nickname and leave out school and contact details.",
     "fo.new":"Ask or give feedback",
     "fo.empty_t":"Nothing on the board yet",
     "fo.empty_s":"The first question can be yours. If a line stopped you for more than ten minutes, it will stop someone else too.",
     "fo.norep":"No answers yet. If you know this one, be the first.",
-    "fo.yours":"yours","fo.anon":"Anonymous","fo.tried":"What they tried",
+    "fo.yours":"yours","fo.tried":"What they tried",
     "fo.reply_l":"Your answer","fo.reply_ph":"Write the step, not just the result. Say where the turn happens.",
     "fo.reply_btn":"Post answer",
     "fo.q_l":"Question, correction or feedback","fo.q_ph":"Type it the way it actually confused you — no need to tidy it up.",
@@ -884,12 +886,12 @@ const I18N = {
     "ak.t3":"入学考试","ak.t4":"竞赛与奥赛","ak.t5":"其他",
     "fo.eb":"讨论",
     "fo.h":"提问板",
-    "fo.sub":"问题和回复均公开。请只讨论数学，不要填写姓名、联系方式或其他身份信息。",
+    "fo.sub":"帖子和署名均公开。建议使用昵称，请勿透露学校或联系方式。",
     "fo.new":"提问或反馈",
     "fo.empty_t":"板上还是空的",
     "fo.empty_s":"第一个问题可以是你的。如果一道题卡了你十分钟以上，它也会卡住别人。",
     "fo.norep":"还没有人回答。如果你会，就做第一个。",
-    "fo.yours":"你问的","fo.anon":"匿名","fo.tried":"他试过什么",
+    "fo.yours":"你问的","fo.tried":"他试过什么",
     "fo.reply_l":"你的回答","fo.reply_ph":"写清楚是哪一步，不只是结果。转折发生在哪里。",
     "fo.reply_btn":"发出去",
     "fo.q_l":"问题、纠错或反馈","fo.q_ph":"按你真正卡住的样子写，不用整理。",
